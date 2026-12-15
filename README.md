@@ -8,7 +8,7 @@ Everything runs locally with free, open-source libraries. There are no paid APIs
 
 ## Demo
 
-▶️ **[Watch the 2.5-minute demo video](docs/demo/ask_vidhya_demo.mp4)** (on-screen captions; covers every feature below)
+▶️ **Demo video (2.5 minutes, captioned):** [`docs/demo/ask_vidhya_demo.mp4`](docs/demo/ask_vidhya_demo.mp4). GitHub may offer it as a download instead of playing it; it plays in any browser or video player once downloaded.
 
 The app has two pages. **Helpdesk** is what a student sees: a plain chat that answers in everyday language, shows the category and match score, and offers related questions. **Staff console** is for the helpdesk team and reviewers: the knowledge base editor, the matching settings, the evaluation dashboard and an explanation of how matching works.
 
@@ -116,21 +116,37 @@ vidhya-college-helpdesk/
 ├── .streamlit/config.toml      # theme (colours, fonts)
 ├── outputs/                    # evaluation_summary.json, error_analysis.md
 ├── app.py                      # Streamlit app
-└── requirements.txt
+├── run.bat / run.sh            # one-step setup and start
+├── requirements.txt            # minimum versions
+└── requirements-lock.txt       # exact tested versions
 ```
 
 ## Setup
 
-You need Python 3.11 or newer.
+You need **Python 3.10 or newer** (3.12 recommended) and an internet connection for the first start.
+
+**Quickest way.** Download or clone the repository, then:
+
+- **Windows:** double-click `run.bat`
+- **macOS / Linux:** run `./run.sh` in a terminal
+
+The first run creates a virtual environment and installs the dependencies, which takes a few minutes. Later runs start in seconds. Then open http://localhost:8501.
+
+**Manual setup**, if you prefer:
 
 ```bash
-git clone <your-repo-url> vidhya-college-helpdesk
+git clone https://github.com/S44V4/vidhya-college-helpdesk.git
 cd vidhya-college-helpdesk
 python -m venv .venv
 # Windows: .venv\Scripts\activate
 source .venv/bin/activate
 pip install -r requirements.txt
+streamlit run app.py
 ```
+
+`requirements.txt` lists minimum versions so it installs on any recent Python. `requirements-lock.txt` has the exact versions the results were measured with (Python 3.12+).
+
+On Linux, pip installs the CUDA build of PyTorch by default, which is a large download. The app only needs the CPU build: `pip install torch --index-url https://download.pytorch.org/whl/cpu` before installing the rest.
 
 On first run the app downloads `sentence-transformers/all-MiniLM-L6-v2` (about 90 MB) from Hugging Face, plus four small NLTK corpora (`stopwords`, `wordnet`, `omw-1.4`, `words`). After that it runs offline. If NLTK can't download automatically (for example behind a proxy), run this once:
 
