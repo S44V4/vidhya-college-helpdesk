@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Embedding cache (rebuilt automatically from the knowledge base)
+.cache/
+
+# Temporary knowledge base writes
+data/.kb_*.json
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets (none are needed, keep it that way)
+.env
+.streamlit/secrets.toml

@@ -1,0 +1,1673 @@
+{
+  "generated_at": "2026-12-15T10:59:23+00:00",
+  "settings": {
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "uses_transformer": true,
+    "confidence_threshold": 0.4,
+    "alpha": 0.75,
+    "ambiguity_margin": 0.05,
+    "spell_correction": true,
+    "knowledge_base_entries": 60
+  },
+  "metrics": {
+    "n_queries": 36,
+    "n_in_scope": 28,
+    "n_out_of_scope": 8,
+    "overall_accuracy": 0.8889,
+    "in_scope_end_to_end_accuracy": 0.8571,
+    "in_scope_top1_accuracy": 0.9643,
+    "in_scope_recall_at_3": 1.0,
+    "in_scope_mrr_at_3": 0.9821,
+    "out_of_scope_rejection": {
+      "precision": 0.7273,
+      "recall": 1.0,
+      "f1": 0.8421,
+      "tp": 8,
+      "fp": 3,
+      "fn": 0
+    },
+    "accuracy_by_type": {
+      "direct": {
+        "n": 8,
+        "correct": 8,
+        "accuracy": 1.0
+      },
+      "paraphrase": {
+        "n": 10,
+        "correct": 7,
+        "accuracy": 0.7
+      },
+      "typo": {
+        "n": 6,
+        "correct": 6,
+        "accuracy": 1.0
+      },
+      "ambiguous": {
+        "n": 4,
+        "correct": 3,
+        "accuracy": 0.75
+      },
+      "out_of_scope": {
+        "n": 8,
+        "correct": 8,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "latency_ms": {
+    "mean": 9.43,
+    "median": 9.23,
+    "p95": 10.94,
+    "max": 11.81
+  },
+  "score_distribution": {
+    "in_scope_min_top_score": 0.3478,
+    "in_scope_mean_top_score": 0.6266,
+    "out_of_scope_max_top_score": 0.3611,
+    "out_of_scope_mean_top_score": 0.1872
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0.35,
+      "overall_accuracy": 0.9167,
+      "in_scope_end_to_end_accuracy": 0.9286,
+      "oos_precision": 0.875,
+      "oos_recall": 0.875,
+      "oos_f1": 0.875,
+      "false_accepts": 1,
+      "false_rejects": 1
+    },
+    {
+      "threshold": 0.4,
+      "overall_accuracy": 0.8889,
+      "in_scope_end_to_end_accuracy": 0.8571,
+      "oos_precision": 0.7273,
+      "oos_recall": 1.0,
+      "oos_f1": 0.8421,
+      "false_accepts": 0,
+      "false_rejects": 3
+    },
+    {
+      "threshold": 0.45,
+      "overall_accuracy": 0.8333,
+      "in_scope_end_to_end_accuracy": 0.7857,
+      "oos_precision": 0.6154,
+      "oos_recall": 1.0,
+      "oos_f1": 0.7619,
+      "false_accepts": 0,
+      "false_rejects": 5
+    },
+    {
+      "threshold": 0.5,
+      "overall_accuracy": 0.7778,
+      "in_scope_end_to_end_accuracy": 0.7143,
+      "oos_precision": 0.5,
+      "oos_recall": 1.0,
+      "oos_f1": 0.6667,
+      "false_accepts": 0,
+      "false_rejects": 8
+    },
+    {
+      "threshold": 0.55,
+      "overall_accuracy": 0.6389,
+      "in_scope_end_to_end_accuracy": 0.5357,
+      "oos_precision": 0.381,
+      "oos_recall": 1.0,
+      "oos_f1": 0.5517,
+      "false_accepts": 0,
+      "false_rejects": 13
+    },
+    {
+      "threshold": 0.6,
+      "overall_accuracy": 0.5833,
+      "in_scope_end_to_end_accuracy": 0.4643,
+      "oos_precision": 0.3478,
+      "oos_recall": 1.0,
+      "oos_f1": 0.5161,
+      "false_accepts": 0,
+      "false_rejects": 15
+    },
+    {
+      "threshold": 0.65,
+      "overall_accuracy": 0.5278,
+      "in_scope_end_to_end_accuracy": 0.3929,
+      "oos_precision": 0.32,
+      "oos_recall": 1.0,
+      "oos_f1": 0.4848,
+      "false_accepts": 0,
+      "false_rejects": 17
+    }
+  ],
+  "best_threshold": {
+    "threshold": 0.4,
+    "overall_accuracy": 0.8889,
+    "in_scope_end_to_end_accuracy": 0.8571,
+    "oos_precision": 0.7273,
+    "oos_recall": 1.0,
+    "oos_f1": 0.8421,
+    "false_accepts": 0,
+    "false_rejects": 3,
+    "rule": "max accuracy with zero false accepts"
+  },
+  "alpha_sweep": [
+    {
+      "alpha": 0.0,
+      "overall_accuracy": 0.5833,
+      "in_scope_top1_accuracy": 0.8571,
+      "in_scope_mrr_at_3": 0.8988,
+      "oos_f1": 0.5161
+    },
+    {
+      "alpha": 0.25,
+      "overall_accuracy": 0.6389,
+      "in_scope_top1_accuracy": 0.9286,
+      "in_scope_mrr_at_3": 0.9583,
+      "oos_f1": 0.5517
+    },
+    {
+      "alpha": 0.5,
+      "overall_accuracy": 0.75,
+      "in_scope_top1_accuracy": 1.0,
+      "in_scope_mrr_at_3": 1.0,
+      "oos_f1": 0.64
+    },
+    {
+      "alpha": 0.75,
+      "overall_accuracy": 0.8889,
+      "in_scope_top1_accuracy": 0.9643,
+      "in_scope_mrr_at_3": 0.9821,
+      "oos_f1": 0.8421
+    },
+    {
+      "alpha": 1.0,
+      "overall_accuracy": 0.9444,
+      "in_scope_top1_accuracy": 0.9286,
+      "in_scope_mrr_at_3": 0.9643,
+      "oos_f1": 0.9333
+    }
+  ],
+  "spell_correction_ablation": {
+    "with_spell_correction": {
+      "accuracy": 1.0,
+      "top1_accuracy": 1.0,
+      "mean_top_score": 0.638
+    },
+    "without_spell_correction": {
+      "accuracy": 0.3333,
+      "top1_accuracy": 0.3333,
+      "mean_top_score": 0.3174
+    }
+  },
+  "predictions": [
+    {
+      "id": "TQ-01",
+      "type": "direct",
+      "query": "What is the minimum attendance requirement?",
+      "expected_ids": [
+        "ACA-002"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": false,
+      "predicted_id": "ACA-002",
+      "predicted_category": "Academics",
+      "top_score": 0.8516,
+      "semantic_score": 0.9629,
+      "tfidf_score": 0.5178,
+      "top_3": [
+        "ACA-002",
+        "PLC-002",
+        "ADM-008"
+      ],
+      "top_3_scores": [
+        0.8516,
+        0.4512,
+        0.3175
+      ],
+      "corrected_query": "what is the minimum attendance requirement",
+      "spell_corrections": [],
+      "latency_ms": 11.81
+    },
+    {
+      "id": "TQ-02",
+      "type": "direct",
+      "query": "How is CGPA calculated?",
+      "expected_ids": [
+        "ACA-001"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": false,
+      "predicted_id": "ACA-001",
+      "predicted_category": "Academics",
+      "top_score": 0.8399,
+      "semantic_score": 0.992,
+      "tfidf_score": 0.3837,
+      "top_3": [
+        "ACA-001",
+        "PLC-002",
+        "SCH-002"
+      ],
+      "top_3_scores": [
+        0.8399,
+        0.4513,
+        0.4416
+      ],
+      "corrected_query": "how is cgpa calculated",
+      "spell_corrections": [],
+      "latency_ms": 9.15
+    },
+    {
+      "id": "TQ-03",
+      "type": "direct",
+      "query": "Which companies visit the campus for placements?",
+      "expected_ids": [
+        "PLC-001"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": false,
+      "predicted_id": "PLC-001",
+      "predicted_category": "Placements",
+      "top_score": 0.8542,
+      "semantic_score": 0.9703,
+      "tfidf_score": 0.5059,
+      "top_3": [
+        "PLC-001",
+        "PLC-003",
+        "PLC-009"
+      ],
+      "top_3_scores": [
+        0.8542,
+        0.4955,
+        0.4377
+      ],
+      "corrected_query": "which companies visit the campus for placements",
+      "spell_corrections": [],
+      "latency_ms": 10.13
+    },
+    {
+      "id": "TQ-04",
+      "type": "direct",
+      "query": "How do I download my hall ticket?",
+      "expected_ids": [
+        "EXM-002"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": false,
+      "predicted_id": "EXM-002",
+      "predicted_category": "Examinations",
+      "top_score": 0.879,
+      "semantic_score": 0.9958,
+      "tfidf_score": 0.5285,
+      "top_3": [
+        "EXM-002",
+        "EXM-005",
+        "EXM-008"
+      ],
+      "top_3_scores": [
+        0.879,
+        0.2609,
+        0.2226
+      ],
+      "corrected_query": "how do i download my hall ticket",
+      "spell_corrections": [],
+      "latency_ms": 9.86
+    },
+    {
+      "id": "TQ-05",
+      "type": "direct",
+      "query": "What are the central library timings?",
+      "expected_ids": [
+        "CMP-001"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": false,
+      "predicted_id": "CMP-001",
+      "predicted_category": "Campus Facilities",
+      "top_score": 0.8507,
+      "semantic_score": 0.9624,
+      "tfidf_score": 0.5155,
+      "top_3": [
+        "CMP-001",
+        "CMP-006",
+        "CMP-005"
+      ],
+      "top_3_scores": [
+        0.8507,
+        0.3688,
+        0.3164
+      ],
+      "corrected_query": "what are the central library timings",
+      "spell_corrections": [],
+      "latency_ms": 8.79
+    },
+    {
+      "id": "TQ-06",
+      "type": "direct",
+      "query": "How do I apply for government scholarships like NSP?",
+      "expected_ids": [
+        "SCH-003"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": false,
+      "predicted_id": "SCH-003",
+      "predicted_category": "Scholarships",
+      "top_score": 0.8803,
+      "semantic_score": 0.997,
+      "tfidf_score": 0.5301,
+      "top_3": [
+        "SCH-003",
+        "SCH-009",
+        "SCH-008"
+      ],
+      "top_3_scores": [
+        0.8803,
+        0.4501,
+        0.444
+      ],
+      "corrected_query": "how do i apply for government scholarships like nsp",
+      "spell_corrections": [],
+      "latency_ms": 9.78
+    },
+    {
+      "id": "TQ-07",
+      "type": "direct",
+      "query": "Is lateral entry available for diploma holders?",
+      "expected_ids": [
+        "ADM-004"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": false,
+      "predicted_id": "ADM-004",
+      "predicted_category": "Admissions",
+      "top_score": 0.8909,
+      "semantic_score": 0.997,
+      "tfidf_score": 0.5727,
+      "top_3": [
+        "ADM-004",
+        "PLC-003",
+        "EXM-003"
+      ],
+      "top_3_scores": [
+        0.8909,
+        0.3259,
+        0.3204
+      ],
+      "corrected_query": "is lateral entry available for diploma holders",
+      "spell_corrections": [],
+      "latency_ms": 8.22
+    },
+    {
+      "id": "TQ-08",
+      "type": "direct",
+      "query": "What are the penalties for malpractice in exams?",
+      "expected_ids": [
+        "EXM-005"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": false,
+      "predicted_id": "EXM-005",
+      "predicted_category": "Examinations",
+      "top_score": 0.8467,
+      "semantic_score": 0.9733,
+      "tfidf_score": 0.4669,
+      "top_3": [
+        "EXM-005",
+        "EXM-004",
+        "EXM-010"
+      ],
+      "top_3_scores": [
+        0.8467,
+        0.406,
+        0.3811
+      ],
+      "corrected_query": "what are the penalties for malpractice in exams",
+      "spell_corrections": [],
+      "latency_ms": 9.04
+    },
+    {
+      "id": "TQ-09",
+      "type": "paraphrase",
+      "query": "If I skip too many lectures, will I be stopped from sitting the finals?",
+      "expected_ids": [
+        "ACA-002"
+      ],
+      "should_answer": true,
+      "correct": false,
+      "is_answered": false,
+      "is_ambiguous": false,
+      "predicted_id": null,
+      "predicted_category": "Low Confidence",
+      "top_score": 0.3506,
+      "semantic_score": 0.4424,
+      "tfidf_score": 0.0751,
+      "top_3": [
+        "ACA-002",
+        "PLC-010",
+        "EXM-004"
+      ],
+      "top_3_scores": [
+        0.3506,
+        0.3048,
+        0.303
+      ],
+      "corrected_query": "if i skip too many lecture will i be stopped from sitting the final",
+      "spell_corrections": [
+        {
+          "original": "lectures",
+          "corrected": "lecture",
+          "score": 93.3
+        },
+        {
+          "original": "finals",
+          "corrected": "final",
+          "score": 90.9
+        }
+      ],
+      "latency_ms": 9.63,
+      "diagnosis": "False reject: correct entry ranked first but its score 0.351 is below the threshold 0.40."
+    },
+    {
+      "id": "TQ-10",
+      "type": "paraphrase",
+      "query": "My family earns very little; can the university help pay my tuition?",
+      "expected_ids": [
+        "SCH-004"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": false,
+      "predicted_id": "SCH-004",
+      "predicted_category": "Scholarships",
+      "top_score": 0.5395,
+      "semantic_score": 0.6718,
+      "tfidf_score": 0.1427,
+      "top_3": [
+        "SCH-004",
+        "SCH-010",
+        "SCH-002"
+      ],
+      "top_3_scores": [
+        0.5395,
+        0.4068,
+        0.3839
+      ],
+      "corrected_query": "my family earn very little can the university help pay my tuition",
+      "spell_corrections": [
+        {
+          "original": "earns",
+          "corrected": "earn",
+          "score": 88.9
+        }
+      ],
+      "latency_ms": 9.19
+    },
+    {
+      "id": "TQ-11",
+      "type": "paraphrase",
+      "query": "Somebody caught me with a phone during a test. What punishment do I face?",
+      "expected_ids": [
+        "EXM-005"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": false,
+      "predicted_id": "EXM-005",
+      "predicted_category": "Examinations",
+      "top_score": 0.5903,
+      "semantic_score": 0.6973,
+      "tfidf_score": 0.2694,
+      "top_3": [
+        "EXM-005",
+        "CMP-010",
+        "EXM-004"
+      ],
+      "top_3_scores": [
+        0.5903,
+        0.2133,
+        0.2039
+      ],
+      "corrected_query": "somebody caught me with a phone during a test what punishment do i face",
+      "spell_corrections": [],
+      "latency_ms": 8.67
+    },
+    {
+      "id": "TQ-12",
+      "type": "paraphrase",
+      "query": "Which firms come to hire final-year students?",
+      "expected_ids": [
+        "PLC-001"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": false,
+      "predicted_id": "PLC-001",
+      "predicted_category": "Placements",
+      "top_score": 0.5345,
+      "semantic_score": 0.6401,
+      "tfidf_score": 0.2177,
+      "top_3": [
+        "PLC-001",
+        "PLC-004",
+        "PLC-003"
+      ],
+      "top_3_scores": [
+        0.5345,
+        0.3906,
+        0.3604
+      ],
+      "corrected_query": "which firms come to hire final-year students",
+      "spell_corrections": [],
+      "latency_ms": 8.94
+    },
+    {
+      "id": "TQ-13",
+      "type": "paraphrase",
+      "query": "I quit the course before classes started. Do I get my money back?",
+      "expected_ids": [
+        "ADM-006"
+      ],
+      "should_answer": true,
+      "correct": false,
+      "is_answered": true,
+      "is_ambiguous": true,
+      "predicted_id": "ACA-010",
+      "predicted_category": "Academics",
+      "top_score": 0.4938,
+      "semantic_score": 0.6222,
+      "tfidf_score": 0.1086,
+      "top_3": [
+        "ACA-010",
+        "ADM-006",
+        "SCH-002"
+      ],
+      "top_3_scores": [
+        0.4938,
+        0.484,
+        0.3663
+      ],
+      "corrected_query": "i quit the course before classes started do i get my money back",
+      "spell_corrections": [],
+      "latency_ms": 10.11,
+      "diagnosis": "Wrong entry: answered with ACA-010 (0.494); expected ADM-006 was in the top 3."
+    },
+    {
+      "id": "TQ-14",
+      "type": "paraphrase",
+      "query": "Where can I lift weights or swim inside the university?",
+      "expected_ids": [
+        "CMP-005"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": false,
+      "predicted_id": "CMP-005",
+      "predicted_category": "Campus Facilities",
+      "top_score": 0.5335,
+      "semantic_score": 0.6644,
+      "tfidf_score": 0.141,
+      "top_3": [
+        "CMP-005",
+        "CMP-008",
+        "PLC-001"
+      ],
+      "top_3_scores": [
+        0.5335,
+        0.3565,
+        0.3528
+      ],
+      "corrected_query": "where can i lift weights or swim inside the university",
+      "spell_corrections": [],
+      "latency_ms": 9.67
+    },
+    {
+      "id": "TQ-15",
+      "type": "paraphrase",
+      "query": "I want to pursue a master's degree overseas instead of taking a job. Do I still have to attend recruitment drives?",
+      "expected_ids": [
+        "PLC-010"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": false,
+      "predicted_id": "PLC-010",
+      "predicted_category": "Placements",
+      "top_score": 0.445,
+      "semantic_score": 0.5513,
+      "tfidf_score": 0.126,
+      "top_3": [
+        "PLC-010",
+        "ADM-007",
+        "PLC-002"
+      ],
+      "top_3_scores": [
+        0.445,
+        0.3475,
+        0.3327
+      ],
+      "corrected_query": "i want to pursue a master s degree overseas instead of taking a job do i still have to attend recruitment drives",
+      "spell_corrections": [],
+      "latency_ms": 11.81
+    },
+    {
+      "id": "TQ-16",
+      "type": "paraphrase",
+      "query": "Can I study a second discipline alongside my main branch?",
+      "expected_ids": [
+        "ACA-005"
+      ],
+      "should_answer": true,
+      "correct": false,
+      "is_answered": false,
+      "is_ambiguous": false,
+      "predicted_id": null,
+      "predicted_category": "Low Confidence",
+      "top_score": 0.3897,
+      "semantic_score": 0.5015,
+      "tfidf_score": 0.0541,
+      "top_3": [
+        "ACA-005",
+        "ADM-003",
+        "ADM-004"
+      ],
+      "top_3_scores": [
+        0.3897,
+        0.3552,
+        0.3085
+      ],
+      "corrected_query": "can i study a second discipline alongside my main branch",
+      "spell_corrections": [],
+      "latency_ms": 9.3,
+      "diagnosis": "False reject: correct entry ranked first but its score 0.390 is below the threshold 0.40."
+    },
+    {
+      "id": "TQ-17",
+      "type": "paraphrase",
+      "query": "I was admitted to hospital on the day of my paper. Is there a retest?",
+      "expected_ids": [
+        "EXM-004"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": false,
+      "predicted_id": "EXM-004",
+      "predicted_category": "Examinations",
+      "top_score": 0.5171,
+      "semantic_score": 0.6525,
+      "tfidf_score": 0.1108,
+      "top_3": [
+        "EXM-004",
+        "EXM-002",
+        "EXM-005"
+      ],
+      "top_3_scores": [
+        0.5171,
+        0.3486,
+        0.3263
+      ],
+      "corrected_query": "i was admitted to hospital on the day of my paper is there a retest",
+      "spell_corrections": [],
+      "latency_ms": 10.65
+    },
+    {
+      "id": "TQ-18",
+      "type": "paraphrase",
+      "query": "What time do I need to be back in my room at night?",
+      "expected_ids": [
+        "CMP-002"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": false,
+      "predicted_id": "CMP-002",
+      "predicted_category": "Campus Facilities",
+      "top_score": 0.4968,
+      "semantic_score": 0.608,
+      "tfidf_score": 0.1634,
+      "top_3": [
+        "CMP-002",
+        "CMP-001",
+        "CMP-006"
+      ],
+      "top_3_scores": [
+        0.4968,
+        0.3367,
+        0.3076
+      ],
+      "corrected_query": "what time do i need to be back in my room at night",
+      "spell_corrections": [],
+      "latency_ms": 10.61
+    },
+    {
+      "id": "TQ-19",
+      "type": "typo",
+      "query": "wat is minimun atendnce requird for exms?",
+      "expected_ids": [
+        "ACA-002"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": false,
+      "predicted_id": "ACA-002",
+      "predicted_category": "Academics",
+      "top_score": 0.7034,
+      "semantic_score": 0.7906,
+      "tfidf_score": 0.4415,
+      "top_3": [
+        "ACA-002",
+        "PLC-002",
+        "EXM-003"
+      ],
+      "top_3_scores": [
+        0.7034,
+        0.4444,
+        0.4099
+      ],
+      "corrected_query": "wat is minimum attendance required for exams",
+      "spell_corrections": [
+        {
+          "original": "minimun",
+          "corrected": "minimum",
+          "score": 85.7
+        },
+        {
+          "original": "atendnce",
+          "corrected": "attendance",
+          "score": 88.9
+        },
+        {
+          "original": "requird",
+          "corrected": "required",
+          "score": 93.3
+        },
+        {
+          "original": "exms",
+          "corrected": "exams",
+          "score": 88.9
+        }
+      ],
+      "latency_ms": 9.56
+    },
+    {
+      "id": "TQ-20",
+      "type": "typo",
+      "query": "scholrship renewl cgpa critria",
+      "expected_ids": [
+        "SCH-002"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": false,
+      "predicted_id": "SCH-002",
+      "predicted_category": "Scholarships",
+      "top_score": 0.7918,
+      "semantic_score": 0.9012,
+      "tfidf_score": 0.4637,
+      "top_3": [
+        "SCH-002",
+        "PLC-002",
+        "SCH-001"
+      ],
+      "top_3_scores": [
+        0.7918,
+        0.4759,
+        0.4722
+      ],
+      "corrected_query": "scholarship renewal cgpa criteria",
+      "spell_corrections": [
+        {
+          "original": "scholrship",
+          "corrected": "scholarship",
+          "score": 95.2
+        },
+        {
+          "original": "renewl",
+          "corrected": "renewal",
+          "score": 92.3
+        },
+        {
+          "original": "critria",
+          "corrected": "criteria",
+          "score": 93.3
+        }
+      ],
+      "latency_ms": 9.52
+    },
+    {
+      "id": "TQ-21",
+      "type": "typo",
+      "query": "placemnt compnies visting camups",
+      "expected_ids": [
+        "PLC-001"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": false,
+      "predicted_id": "PLC-001",
+      "predicted_category": "Placements",
+      "top_score": 0.5016,
+      "semantic_score": 0.5512,
+      "tfidf_score": 0.3529,
+      "top_3": [
+        "PLC-001",
+        "PLC-003",
+        "PLC-009"
+      ],
+      "top_3_scores": [
+        0.5016,
+        0.3941,
+        0.3741
+      ],
+      "corrected_query": "placement companies visiting camups",
+      "spell_corrections": [
+        {
+          "original": "placemnt",
+          "corrected": "placement",
+          "score": 94.1
+        },
+        {
+          "original": "compnies",
+          "corrected": "companies",
+          "score": 94.1
+        },
+        {
+          "original": "visting",
+          "corrected": "visiting",
+          "score": 93.3
+        }
+      ],
+      "latency_ms": 9.66
+    },
+    {
+      "id": "TQ-22",
+      "type": "typo",
+      "query": "how to downlod hal tiket for end semster exam",
+      "expected_ids": [
+        "EXM-002"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": false,
+      "predicted_id": "EXM-002",
+      "predicted_category": "Examinations",
+      "top_score": 0.5765,
+      "semantic_score": 0.616,
+      "tfidf_score": 0.4579,
+      "top_3": [
+        "EXM-002",
+        "EXM-007",
+        "EXM-009"
+      ],
+      "top_3_scores": [
+        0.5765,
+        0.4376,
+        0.3809
+      ],
+      "corrected_query": "how to download hal ticket for end semester exam",
+      "spell_corrections": [
+        {
+          "original": "downlod",
+          "corrected": "download",
+          "score": 93.3
+        },
+        {
+          "original": "tiket",
+          "corrected": "ticket",
+          "score": 90.9
+        },
+        {
+          "original": "semster",
+          "corrected": "semester",
+          "score": 93.3
+        }
+      ],
+      "latency_ms": 9.34
+    },
+    {
+      "id": "TQ-23",
+      "type": "typo",
+      "query": "libary timngs on sundy",
+      "expected_ids": [
+        "CMP-001"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": false,
+      "predicted_id": "CMP-001",
+      "predicted_category": "Campus Facilities",
+      "top_score": 0.6245,
+      "semantic_score": 0.6714,
+      "tfidf_score": 0.484,
+      "top_3": [
+        "CMP-001",
+        "CMP-006",
+        "CMP-005"
+      ],
+      "top_3_scores": [
+        0.6245,
+        0.2687,
+        0.2478
+      ],
+      "corrected_query": "library timings on sundy",
+      "spell_corrections": [
+        {
+          "original": "libary",
+          "corrected": "library",
+          "score": 92.3
+        },
+        {
+          "original": "timngs",
+          "corrected": "timings",
+          "score": 92.3
+        }
+      ],
+      "latency_ms": 9.38
+    },
+    {
+      "id": "TQ-24",
+      "type": "typo",
+      "query": "revalution fees for answr scrpt",
+      "expected_ids": [
+        "EXM-010",
+        "ACA-007"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": true,
+      "predicted_id": "EXM-010",
+      "predicted_category": "Examinations",
+      "top_score": 0.63,
+      "semantic_score": 0.7255,
+      "tfidf_score": 0.3434,
+      "top_3": [
+        "EXM-010",
+        "ACA-007",
+        "ADM-006"
+      ],
+      "top_3_scores": [
+        0.63,
+        0.6285,
+        0.3417
+      ],
+      "corrected_query": "revaluation fees for answer script",
+      "spell_corrections": [
+        {
+          "original": "revalution",
+          "corrected": "revaluation",
+          "score": 95.2
+        },
+        {
+          "original": "answr",
+          "corrected": "answer",
+          "score": 90.9
+        },
+        {
+          "original": "scrpt",
+          "corrected": "script",
+          "score": 90.9
+        }
+      ],
+      "latency_ms": 9.27
+    },
+    {
+      "id": "TQ-25",
+      "type": "ambiguous",
+      "query": "fee refund",
+      "expected_ids": [
+        "ADM-006"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": false,
+      "predicted_id": "ADM-006",
+      "predicted_category": "Admissions",
+      "top_score": 0.6863,
+      "semantic_score": 0.7707,
+      "tfidf_score": 0.4332,
+      "top_3": [
+        "ADM-006",
+        "EXM-010",
+        "SCH-004"
+      ],
+      "top_3_scores": [
+        0.6863,
+        0.4205,
+        0.3775
+      ],
+      "corrected_query": "fee refund",
+      "spell_corrections": [],
+      "latency_ms": 8.91
+    },
+    {
+      "id": "TQ-26",
+      "type": "ambiguous",
+      "query": "medical certificate",
+      "expected_ids": [
+        "EXM-004",
+        "ACA-002",
+        "ADM-005"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": true,
+      "predicted_id": "EXM-004",
+      "predicted_category": "Examinations",
+      "top_score": 0.422,
+      "semantic_score": 0.4657,
+      "tfidf_score": 0.2909,
+      "top_3": [
+        "EXM-004",
+        "SCH-009",
+        "ADM-010"
+      ],
+      "top_3_scores": [
+        0.422,
+        0.4095,
+        0.3904
+      ],
+      "corrected_query": "medical certificate",
+      "spell_corrections": [],
+      "latency_ms": 10.34
+    },
+    {
+      "id": "TQ-27",
+      "type": "ambiguous",
+      "query": "timings",
+      "expected_ids": [
+        "CMP-001",
+        "CMP-006",
+        "CMP-005",
+        "CMP-002",
+        "CMP-004"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": false,
+      "predicted_id": "CMP-001",
+      "predicted_category": "Campus Facilities",
+      "top_score": 0.4775,
+      "semantic_score": 0.5734,
+      "tfidf_score": 0.1898,
+      "top_3": [
+        "CMP-001",
+        "CMP-006",
+        "CMP-005"
+      ],
+      "top_3_scores": [
+        0.4775,
+        0.4748,
+        0.4535
+      ],
+      "corrected_query": "timings",
+      "spell_corrections": [],
+      "latency_ms": 8.52
+    },
+    {
+      "id": "TQ-28",
+      "type": "ambiguous",
+      "query": "minimum percentage",
+      "expected_ids": [
+        "ADM-002",
+        "PLC-002",
+        "ACA-002",
+        "EXM-001"
+      ],
+      "should_answer": true,
+      "correct": false,
+      "is_answered": false,
+      "is_ambiguous": false,
+      "predicted_id": null,
+      "predicted_category": "Low Confidence",
+      "top_score": 0.3478,
+      "semantic_score": 0.4192,
+      "tfidf_score": 0.1334,
+      "top_3": [
+        "ACA-002",
+        "PLC-002",
+        "ADM-002"
+      ],
+      "top_3_scores": [
+        0.3478,
+        0.319,
+        0.2739
+      ],
+      "corrected_query": "minimum percentage",
+      "spell_corrections": [],
+      "latency_ms": 7.94,
+      "diagnosis": "False reject: correct entry ranked first but its score 0.348 is below the threshold 0.40."
+    },
+    {
+      "id": "TQ-29",
+      "type": "out_of_scope",
+      "query": "Can you book a flight ticket for me?",
+      "expected_ids": [],
+      "should_answer": false,
+      "correct": true,
+      "is_answered": false,
+      "is_ambiguous": false,
+      "predicted_id": null,
+      "predicted_category": "Low Confidence",
+      "top_score": 0.3611,
+      "semantic_score": 0.4111,
+      "tfidf_score": 0.2108,
+      "top_3": [
+        "EXM-002",
+        "ADM-006",
+        "SCH-007"
+      ],
+      "top_3_scores": [
+        0.3611,
+        0.2652,
+        0.2347
+      ],
+      "corrected_query": "can you book a flight ticket for me",
+      "spell_corrections": [],
+      "latency_ms": 8.94
+    },
+    {
+      "id": "TQ-30",
+      "type": "out_of_scope",
+      "query": "Write a Python binary search script",
+      "expected_ids": [],
+      "should_answer": false,
+      "correct": true,
+      "is_answered": false,
+      "is_ambiguous": false,
+      "predicted_id": null,
+      "predicted_category": "Out of Scope",
+      "top_score": 0.2845,
+      "semantic_score": 0.3118,
+      "tfidf_score": 0.2026,
+      "top_3": [
+        "ACA-007",
+        "ADM-005",
+        "PLC-007"
+      ],
+      "top_3_scores": [
+        0.2845,
+        0.161,
+        0.1505
+      ],
+      "corrected_query": "write a python binary search script",
+      "spell_corrections": [],
+      "latency_ms": 9.12
+    },
+    {
+      "id": "TQ-31",
+      "type": "out_of_scope",
+      "query": "What is the weather in Tokyo?",
+      "expected_ids": [],
+      "should_answer": false,
+      "correct": true,
+      "is_answered": false,
+      "is_ambiguous": false,
+      "predicted_id": null,
+      "predicted_category": "Out of Scope",
+      "top_score": 0.1101,
+      "semantic_score": 0.1159,
+      "tfidf_score": 0.0928,
+      "top_3": [
+        "CMP-002",
+        "ACA-002",
+        "EXM-004"
+      ],
+      "top_3_scores": [
+        0.1101,
+        0.0763,
+        0.0667
+      ],
+      "corrected_query": "what is the weather in tokyo",
+      "spell_corrections": [],
+      "latency_ms": 8.73
+    },
+    {
+      "id": "TQ-32",
+      "type": "out_of_scope",
+      "query": "Who won the FIFA World Cup?",
+      "expected_ids": [],
+      "should_answer": false,
+      "correct": true,
+      "is_answered": false,
+      "is_ambiguous": false,
+      "predicted_id": null,
+      "predicted_category": "Out of Scope",
+      "top_score": 0.1502,
+      "semantic_score": 0.2002,
+      "tfidf_score": 0.0,
+      "top_3": [
+        "SCH-010",
+        "ACA-007",
+        "SCH-009"
+      ],
+      "top_3_scores": [
+        0.1502,
+        0.0976,
+        0.096
+      ],
+      "corrected_query": "who won the fifa world cup",
+      "spell_corrections": [],
+      "latency_ms": 9.02
+    },
+    {
+      "id": "TQ-33",
+      "type": "out_of_scope",
+      "query": "Recommend a good sci-fi movie",
+      "expected_ids": [],
+      "should_answer": false,
+      "correct": true,
+      "is_answered": false,
+      "is_ambiguous": false,
+      "predicted_id": null,
+      "predicted_category": "Out of Scope",
+      "top_score": 0.1579,
+      "semantic_score": 0.2105,
+      "tfidf_score": 0.0,
+      "top_3": [
+        "SCH-005",
+        "ACA-009",
+        "PLC-001"
+      ],
+      "top_3_scores": [
+        0.1579,
+        0.1444,
+        0.1256
+      ],
+      "corrected_query": "recommend a good sci-fi movie",
+      "spell_corrections": [],
+      "latency_ms": 9.07
+    },
+    {
+      "id": "TQ-34",
+      "type": "out_of_scope",
+      "query": "How do I bake a chocolate cake?",
+      "expected_ids": [],
+      "should_answer": false,
+      "correct": true,
+      "is_answered": false,
+      "is_ambiguous": false,
+      "predicted_id": null,
+      "predicted_category": "Out of Scope",
+      "top_score": 0.1582,
+      "semantic_score": 0.1914,
+      "tfidf_score": 0.0584,
+      "top_3": [
+        "ACA-002",
+        "CMP-006",
+        "ACA-005"
+      ],
+      "top_3_scores": [
+        0.1582,
+        0.1526,
+        0.1431
+      ],
+      "corrected_query": "how do i bake a chocolate cake",
+      "spell_corrections": [],
+      "latency_ms": 9.08
+    },
+    {
+      "id": "TQ-35",
+      "type": "out_of_scope",
+      "query": "What is the stock price of Apple?",
+      "expected_ids": [],
+      "should_answer": false,
+      "correct": true,
+      "is_answered": false,
+      "is_ambiguous": false,
+      "predicted_id": null,
+      "predicted_category": "Out of Scope",
+      "top_score": 0.1365,
+      "semantic_score": 0.1653,
+      "tfidf_score": 0.05,
+      "top_3": [
+        "EXM-001",
+        "EXM-006",
+        "ADM-002"
+      ],
+      "top_3_scores": [
+        0.1365,
+        0.1351,
+        0.1249
+      ],
+      "corrected_query": "what is the stock price of apple",
+      "spell_corrections": [],
+      "latency_ms": 8.74
+    },
+    {
+      "id": "TQ-36",
+      "type": "out_of_scope",
+      "query": "Translate hello to Spanish",
+      "expected_ids": [],
+      "should_answer": false,
+      "correct": true,
+      "is_answered": false,
+      "is_ambiguous": false,
+      "predicted_id": null,
+      "predicted_category": "Out of Scope",
+      "top_score": 0.1395,
+      "semantic_score": 0.186,
+      "tfidf_score": 0.0,
+      "top_3": [
+        "CMP-006",
+        "CMP-009",
+        "EXM-006"
+      ],
+      "top_3_scores": [
+        0.1395,
+        0.1221,
+        0.118
+      ],
+      "corrected_query": "translate hello to spanish",
+      "spell_corrections": [],
+      "latency_ms": 8.81
+    }
+  ],
+  "errors": [
+    {
+      "id": "TQ-09",
+      "type": "paraphrase",
+      "query": "If I skip too many lectures, will I be stopped from sitting the finals?",
+      "expected_ids": [
+        "ACA-002"
+      ],
+      "should_answer": true,
+      "correct": false,
+      "is_answered": false,
+      "is_ambiguous": false,
+      "predicted_id": null,
+      "predicted_category": "Low Confidence",
+      "top_score": 0.3506,
+      "semantic_score": 0.4424,
+      "tfidf_score": 0.0751,
+      "top_3": [
+        "ACA-002",
+        "PLC-010",
+        "EXM-004"
+      ],
+      "top_3_scores": [
+        0.3506,
+        0.3048,
+        0.303
+      ],
+      "corrected_query": "if i skip too many lecture will i be stopped from sitting the final",
+      "spell_corrections": [
+        {
+          "original": "lectures",
+          "corrected": "lecture",
+          "score": 93.3
+        },
+        {
+          "original": "finals",
+          "corrected": "final",
+          "score": 90.9
+        }
+      ],
+      "latency_ms": 9.63,
+      "diagnosis": "False reject: correct entry ranked first but its score 0.351 is below the threshold 0.40."
+    },
+    {
+      "id": "TQ-13",
+      "type": "paraphrase",
+      "query": "I quit the course before classes started. Do I get my money back?",
+      "expected_ids": [
+        "ADM-006"
+      ],
+      "should_answer": true,
+      "correct": false,
+      "is_answered": true,
+      "is_ambiguous": true,
+      "predicted_id": "ACA-010",
+      "predicted_category": "Academics",
+      "top_score": 0.4938,
+      "semantic_score": 0.6222,
+      "tfidf_score": 0.1086,
+      "top_3": [
+        "ACA-010",
+        "ADM-006",
+        "SCH-002"
+      ],
+      "top_3_scores": [
+        0.4938,
+        0.484,
+        0.3663
+      ],
+      "corrected_query": "i quit the course before classes started do i get my money back",
+      "spell_corrections": [],
+      "latency_ms": 10.11,
+      "diagnosis": "Wrong entry: answered with ACA-010 (0.494); expected ADM-006 was in the top 3."
+    },
+    {
+      "id": "TQ-16",
+      "type": "paraphrase",
+      "query": "Can I study a second discipline alongside my main branch?",
+      "expected_ids": [
+        "ACA-005"
+      ],
+      "should_answer": true,
+      "correct": false,
+      "is_answered": false,
+      "is_ambiguous": false,
+      "predicted_id": null,
+      "predicted_category": "Low Confidence",
+      "top_score": 0.3897,
+      "semantic_score": 0.5015,
+      "tfidf_score": 0.0541,
+      "top_3": [
+        "ACA-005",
+        "ADM-003",
+        "ADM-004"
+      ],
+      "top_3_scores": [
+        0.3897,
+        0.3552,
+        0.3085
+      ],
+      "corrected_query": "can i study a second discipline alongside my main branch",
+      "spell_corrections": [],
+      "latency_ms": 9.3,
+      "diagnosis": "False reject: correct entry ranked first but its score 0.390 is below the threshold 0.40."
+    },
+    {
+      "id": "TQ-28",
+      "type": "ambiguous",
+      "query": "minimum percentage",
+      "expected_ids": [
+        "ADM-002",
+        "PLC-002",
+        "ACA-002",
+        "EXM-001"
+      ],
+      "should_answer": true,
+      "correct": false,
+      "is_answered": false,
+      "is_ambiguous": false,
+      "predicted_id": null,
+      "predicted_category": "Low Confidence",
+      "top_score": 0.3478,
+      "semantic_score": 0.4192,
+      "tfidf_score": 0.1334,
+      "top_3": [
+        "ACA-002",
+        "PLC-002",
+        "ADM-002"
+      ],
+      "top_3_scores": [
+        0.3478,
+        0.319,
+        0.2739
+      ],
+      "corrected_query": "minimum percentage",
+      "spell_corrections": [],
+      "latency_ms": 7.94,
+      "diagnosis": "False reject: correct entry ranked first but its score 0.348 is below the threshold 0.40."
+    }
+  ],
+  "borderline": [
+    {
+      "id": "TQ-15",
+      "type": "paraphrase",
+      "query": "I want to pursue a master's degree overseas instead of taking a job. Do I still have to attend recruitment drives?",
+      "expected_ids": [
+        "PLC-010"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": false,
+      "predicted_id": "PLC-010",
+      "predicted_category": "Placements",
+      "top_score": 0.445,
+      "semantic_score": 0.5513,
+      "tfidf_score": 0.126,
+      "top_3": [
+        "PLC-010",
+        "ADM-007",
+        "PLC-002"
+      ],
+      "top_3_scores": [
+        0.445,
+        0.3475,
+        0.3327
+      ],
+      "corrected_query": "i want to pursue a master s degree overseas instead of taking a job do i still have to attend recruitment drives",
+      "spell_corrections": [],
+      "latency_ms": 11.81
+    },
+    {
+      "id": "TQ-24",
+      "type": "typo",
+      "query": "revalution fees for answr scrpt",
+      "expected_ids": [
+        "EXM-010",
+        "ACA-007"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": true,
+      "predicted_id": "EXM-010",
+      "predicted_category": "Examinations",
+      "top_score": 0.63,
+      "semantic_score": 0.7255,
+      "tfidf_score": 0.3434,
+      "top_3": [
+        "EXM-010",
+        "ACA-007",
+        "ADM-006"
+      ],
+      "top_3_scores": [
+        0.63,
+        0.6285,
+        0.3417
+      ],
+      "corrected_query": "revaluation fees for answer script",
+      "spell_corrections": [
+        {
+          "original": "revalution",
+          "corrected": "revaluation",
+          "score": 95.2
+        },
+        {
+          "original": "answr",
+          "corrected": "answer",
+          "score": 90.9
+        },
+        {
+          "original": "scrpt",
+          "corrected": "script",
+          "score": 90.9
+        }
+      ],
+      "latency_ms": 9.27
+    },
+    {
+      "id": "TQ-26",
+      "type": "ambiguous",
+      "query": "medical certificate",
+      "expected_ids": [
+        "EXM-004",
+        "ACA-002",
+        "ADM-005"
+      ],
+      "should_answer": true,
+      "correct": true,
+      "is_answered": true,
+      "is_ambiguous": true,
+      "predicted_id": "EXM-004",
+      "predicted_category": "Examinations",
+      "top_score": 0.422,
+      "semantic_score": 0.4657,
+      "tfidf_score": 0.2909,
+      "top_3": [
+        "EXM-004",
+        "SCH-009",
+        "ADM-010"
+      ],
+      "top_3_scores": [
+        0.422,
+        0.4095,
+        0.3904
+      ],
+      "corrected_query": "medical certificate",
+      "spell_corrections": [],
+      "latency_ms": 10.34
+    },
+    {
+      "id": "TQ-29",
+      "type": "out_of_scope",
+      "query": "Can you book a flight ticket for me?",
+      "expected_ids": [],
+      "should_answer": false,
+      "correct": true,
+      "is_answered": false,
+      "is_ambiguous": false,
+      "predicted_id": null,
+      "predicted_category": "Low Confidence",
+      "top_score": 0.3611,
+      "semantic_score": 0.4111,
+      "tfidf_score": 0.2108,
+      "top_3": [
+        "EXM-002",
+        "ADM-006",
+        "SCH-007"
+      ],
+      "top_3_scores": [
+        0.3611,
+        0.2652,
+        0.2347
+      ],
+      "corrected_query": "can you book a flight ticket for me",
+      "spell_corrections": [],
+      "latency_ms": 8.94
+    }
+  ]
+}

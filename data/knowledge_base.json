@@ -1,0 +1,1181 @@
+[
+  {
+    "id": "ADM-001",
+    "category": "Admissions",
+    "question": "Which entrance exams are accepted for B.Tech admission?",
+    "alternate_phrasings": [
+      "What entrance test do I need to write to join B.Tech?",
+      "Is JEE Main score accepted for admission?",
+      "Which exam scores are considered for engineering admission?"
+    ],
+    "answer": "B.Tech admission is based on the Vidhya Engineering Entrance Examination (VEEE), conducted in April every year in computer-based mode at 120+ centres across India. JEE Main percentile scores are also accepted for up to 20% of seats in each branch. Candidates may apply through both routes; the better rank is considered during counselling.",
+    "keywords": [
+      "entrance exam",
+      "veee",
+      "jee main",
+      "admission test",
+      "b.tech"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "ADM-002",
+    "category": "Admissions",
+    "question": "What is the eligibility criteria for B.Tech admission?",
+    "alternate_phrasings": [
+      "What marks do I need in 12th to apply for engineering?",
+      "Am I eligible for B.Tech with 58% in Plus Two?",
+      "Minimum qualification needed to join B.Tech"
+    ],
+    "answer": "Candidates must have passed Class 12 (or equivalent) with Physics and Mathematics as compulsory subjects, plus one of Chemistry, Biology, Computer Science or Biotechnology, securing a minimum aggregate of 60% in these three subjects (55% for SC/ST candidates). The upper age limit is 21 years as on 31 July of the admission year.",
+    "keywords": [
+      "eligibility",
+      "12th marks",
+      "plus two",
+      "60%",
+      "physics",
+      "mathematics",
+      "age limit"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "ADM-003",
+    "category": "Admissions",
+    "question": "How does the counselling and seat allotment process work?",
+    "alternate_phrasings": [
+      "When will I get my branch allotted after the entrance exam?",
+      "Explain the seat allocation rounds",
+      "How do I choose my branch after getting a rank?"
+    ],
+    "answer": "After results are published, eligible candidates register on the admissions portal, pay the counselling fee of Rs. 1,000 and lock their branch and campus preferences. Seats are allotted rank-wise across three online rounds in June and July. After each round you can freeze (accept and stop), float (accept but stay eligible for upgrade) or withdraw. Confirmed candidates must pay the first-semester fee within 5 days of allotment.",
+    "keywords": [
+      "counselling",
+      "seat allotment",
+      "branch preference",
+      "freeze",
+      "float",
+      "rank"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "ADM-004",
+    "category": "Admissions",
+    "question": "Is lateral entry available for diploma holders?",
+    "alternate_phrasings": [
+      "Can I join directly in second year after my polytechnic diploma?",
+      "Lateral entry admission into B.Tech",
+      "Admission for diploma students into 3rd semester"
+    ],
+    "answer": "Yes. Diploma holders in engineering with at least 60% aggregate can be admitted directly into the third semester of B.Tech through the Lateral Entry Test (LET) held in June. Up to 10% of the sanctioned intake of each branch is reserved for lateral entry. B.Sc graduates with Mathematics in Class 12 are also eligible.",
+    "keywords": [
+      "lateral entry",
+      "diploma",
+      "polytechnic",
+      "second year",
+      "third semester",
+      "let"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "ADM-005",
+    "category": "Admissions",
+    "question": "What documents are required for admission verification?",
+    "alternate_phrasings": [
+      "Which certificates should I bring on the reporting day?",
+      "List of documents for document verification",
+      "What papers do I need to submit when joining?"
+    ],
+    "answer": "Bring originals and two self-attested photocopies of: Class 10 and Class 12 mark sheets, entrance exam rank card and allotment letter, Transfer Certificate, Migration Certificate (for boards outside the state), Conduct Certificate, Community/Caste certificate (if claiming reservation), Income Certificate (if applying for fee concession), Aadhaar card, medical fitness certificate and six passport-size photographs.",
+    "keywords": [
+      "documents",
+      "document verification",
+      "certificates",
+      "reporting",
+      "originals",
+      "mark sheet"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "ADM-006",
+    "category": "Admissions",
+    "question": "What is the fee refund policy if I cancel my admission?",
+    "alternate_phrasings": [
+      "Will I get my money back if I withdraw my seat?",
+      "Refund of fees after cancelling admission",
+      "How much fee is returned if I leave the college?"
+    ],
+    "answer": "As per UGC refund guidelines, if you withdraw before the commencement of classes you receive a 100% refund of the tuition fee minus a processing charge of Rs. 5,000. Withdrawal within 15 days after classes begin gets a 90% refund, within 30 days 80%, and within 60 days 50%. No refund is given after 60 days. Hostel and mess deposits are refunded in full. Apply through the admissions portal; refunds are credited within 30 working days.",
+    "keywords": [
+      "fee refund",
+      "refund",
+      "cancel admission",
+      "withdraw",
+      "ugc",
+      "cancellation"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "ADM-007",
+    "category": "Admissions",
+    "question": "Are there seats under management quota or NRI quota?",
+    "alternate_phrasings": [
+      "How can NRI students apply for B.Tech?",
+      "Is there a management seat option?",
+      "Admission for students living abroad"
+    ],
+    "answer": "Yes. Up to 15% of seats in each branch are offered under the NRI / NRI-sponsored category, with admission based on Class 12 marks (minimum 60% in PCM) without the entrance exam. NRI fees are USD 6,000 per year. There is no capitation or donation-based management quota; all non-NRI seats are filled strictly on merit.",
+    "keywords": [
+      "nri quota",
+      "management quota",
+      "nri",
+      "abroad",
+      "foreign",
+      "sponsored"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "ADM-008",
+    "category": "Admissions",
+    "question": "What are the important admission deadlines?",
+    "alternate_phrasings": [
+      "When is the last date to apply for B.Tech?",
+      "Admission calendar for this year",
+      "By when should I submit my application form?"
+    ],
+    "answer": "Online applications open on 1 November and close on 31 March. The entrance exam is held during 20 to 30 April and results are announced by 15 May. Counselling rounds run from 1 June to 20 July, lateral entry applications close on 31 May, and first-year classes commence on 1 August. Late applications are not accepted.",
+    "keywords": [
+      "deadline",
+      "last date",
+      "application",
+      "admission calendar",
+      "important dates"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "ADM-009",
+    "category": "Admissions",
+    "question": "How is hostel accommodation allotted during admission?",
+    "alternate_phrasings": [
+      "Will first-year students get a hostel room?",
+      "How do I book a hostel during admission?",
+      "Is hostel guaranteed for freshers?"
+    ],
+    "answer": "Hostel accommodation is guaranteed for all first-year students. Select the hostel option on the admissions portal while paying the first-semester fee; rooms are allotted on a first-come, first-served basis by room type (2-sharing AC, 3-sharing non-AC). Hostel fee including mess is about Rs. 1.1 lakh per year and must be paid before the reporting date.",
+    "keywords": [
+      "hostel allotment",
+      "accommodation",
+      "first year",
+      "freshers",
+      "room",
+      "hostel fee"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "ADM-010",
+    "category": "Admissions",
+    "question": "Is a Transfer Certificate mandatory at the time of admission?",
+    "alternate_phrasings": [
+      "My school has not issued my TC yet, can I still join?",
+      "Can I submit TC after joining?",
+      "What if I do not have my transfer certificate on reporting day?"
+    ],
+    "answer": "Yes, the original Transfer Certificate (TC) from the last institution attended is mandatory. If your school or board has not issued it yet, you may submit an undertaking on the reporting day and produce the original TC within 30 days of joining. Admission is provisional and can be cancelled if the TC is not submitted within this period.",
+    "keywords": [
+      "transfer certificate",
+      "tc",
+      "school leaving certificate",
+      "undertaking",
+      "provisional admission"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "ACA-001",
+    "category": "Academics",
+    "question": "How is CGPA calculated?",
+    "alternate_phrasings": [
+      "How do I compute my cumulative grade point average?",
+      "Formula for CGPA",
+      "What is the difference between SGPA and CGPA?"
+    ],
+    "answer": "SGPA for a semester = sum of (course credits x grade points) / total credits registered in that semester. CGPA = sum of (credits x grade points) across all semesters / total credits earned so far. Grade points are O = 10, A+ = 9, A = 8, B+ = 7, B = 6, C = 5, P = 4 and F = 0. To convert CGPA to an indicative percentage, multiply by 9.5.",
+    "keywords": [
+      "cgpa",
+      "sgpa",
+      "grade point",
+      "calculation",
+      "formula",
+      "percentage"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "ACA-002",
+    "category": "Academics",
+    "question": "What is the minimum attendance requirement?",
+    "alternate_phrasings": [
+      "How many classes must I attend to write the exams?",
+      "Is 75% attendance compulsory?",
+      "What happens if my attendance is low?"
+    ],
+    "answer": "A minimum of 75% attendance in every course is mandatory to be eligible to write the end-semester examination. Students between 65% and 75% may be condoned on valid medical grounds by the Dean on submission of a medical certificate and a condonation fee of Rs. 500. Students below 65% are debarred and must re-register for the course.",
+    "keywords": [
+      "attendance",
+      "75%",
+      "minimum attendance",
+      "condonation",
+      "debarred",
+      "shortage"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "ACA-003",
+    "category": "Academics",
+    "question": "How does the credit system work?",
+    "alternate_phrasings": [
+      "How many credits do I need to graduate?",
+      "What is a credit in the B.Tech curriculum?",
+      "Credit requirements for the degree"
+    ],
+    "answer": "The B.Tech programme follows a choice-based credit system. One credit equals one hour of lecture or two hours of laboratory per week across the semester. Students must earn a minimum of 160 credits over eight semesters to graduate, typically 18 to 24 credits per semester. The maximum load allowed is 26 credits in a semester.",
+    "keywords": [
+      "credit system",
+      "credits",
+      "cbcs",
+      "graduate",
+      "160 credits",
+      "load"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "ACA-004",
+    "category": "Academics",
+    "question": "How do I select elective courses?",
+    "alternate_phrasings": [
+      "When can I choose my professional electives?",
+      "How are open electives allotted?",
+      "Process for registering electives"
+    ],
+    "answer": "Professional and open electives are chosen through the academic portal during the course registration window held two weeks before the semester begins. Rank your preferences; seats are allotted on CGPA-based priority subject to a cap of 60 students per elective. An elective runs only if at least 15 students register.",
+    "keywords": [
+      "elective",
+      "open elective",
+      "professional elective",
+      "course registration",
+      "preferences"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "ACA-005",
+    "category": "Academics",
+    "question": "Can I pursue a minor or honors degree along with B.Tech?",
+    "alternate_phrasings": [
+      "How do I get B.Tech with Honours?",
+      "Is a minor specialization offered in another branch?",
+      "Requirements for an honours degree"
+    ],
+    "answer": "Yes. Students with a CGPA of 7.5 or above at the end of the third semester can register for a Minor (in another discipline) or Honours (advanced courses in their own discipline) by earning 18 to 20 additional credits from semesters 4 to 7. The CGPA must stay above 7.5 and you must have no backlogs to retain eligibility. It appears on the degree certificate as 'B.Tech (Honours)' or 'B.Tech with Minor in ...'.",
+    "keywords": [
+      "minor",
+      "honors",
+      "honours",
+      "additional credits",
+      "specialization",
+      "degree"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "ACA-006",
+    "category": "Academics",
+    "question": "Where can I find the academic calendar?",
+    "alternate_phrasings": [
+      "When does the semester start and end?",
+      "Dates for holidays and semester breaks",
+      "Academic schedule for the year"
+    ],
+    "answer": "The academic calendar is published on the university website and the student portal under Academics > Calendar before each semester. The odd semester runs from August to December and the even semester from January to May, each with about 90 instructional days. It lists registration dates, mid-term and end-semester exam windows, holidays and vacation periods.",
+    "keywords": [
+      "academic calendar",
+      "semester dates",
+      "holidays",
+      "schedule",
+      "vacation"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "ACA-007",
+    "category": "Academics",
+    "question": "How do I apply for revaluation or rechecking of answer scripts?",
+    "alternate_phrasings": [
+      "I think my paper was wrongly corrected, what can I do?",
+      "How to get my answer sheet re-evaluated?",
+      "Process to see a photocopy of my answer script"
+    ],
+    "answer": "Within 7 days of result publication, apply on the examination portal for (a) a photocopy of the answer script, (b) rechecking of totals, or (c) full revaluation. Revaluation is done by a different examiner; if the change is more than 10% of the maximum marks, a third evaluation is done and the average of the two closest marks is awarded. Revised results are published within 21 days.",
+    "keywords": [
+      "revaluation",
+      "rechecking",
+      "re-evaluation",
+      "answer script",
+      "photocopy",
+      "wrongly corrected"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "ACA-008",
+    "category": "Academics",
+    "question": "Do internships count towards academic credits?",
+    "alternate_phrasings": [
+      "Will I get credits for doing an internship?",
+      "Is an industry internship mandatory for the degree?",
+      "How are internship credits awarded?"
+    ],
+    "answer": "Yes. A minimum 6-week industry or research internship during the summer after the sixth semester is mandatory and carries 3 credits. It is graded by a faculty mentor based on the internship report, the supervisor's certificate and a viva voce. A full-semester internship in the eighth semester can earn up to 12 credits in place of electives, with department approval.",
+    "keywords": [
+      "internship credits",
+      "internship",
+      "mandatory internship",
+      "industry training",
+      "viva"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "ACA-009",
+    "category": "Academics",
+    "question": "What are the rules for laboratory sessions?",
+    "alternate_phrasings": [
+      "What should I wear in the lab?",
+      "Can I make up a missed lab experiment?",
+      "Lab record submission rules"
+    ],
+    "answer": "Students must wear lab coats and closed shoes, carry their observation notebook, and submit the lab record of each experiment within one week. Missed experiments can be repeated in the make-up lab slot only with valid leave. Lab courses carry 60% internal (continuous evaluation and records) and 40% end-semester practical examination. Mobile phones are not permitted inside labs.",
+    "keywords": [
+      "lab",
+      "laboratory",
+      "lab coat",
+      "lab record",
+      "practical",
+      "experiment"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "ACA-010",
+    "category": "Academics",
+    "question": "Can I drop or add a course after registration?",
+    "alternate_phrasings": [
+      "Is there an add/drop period?",
+      "How do I withdraw from a course I registered for?",
+      "Deadline to change my registered subjects"
+    ],
+    "answer": "Yes. Courses can be added or dropped through the academic portal during the add/drop window, which is open for the first 10 working days of the semester, with faculty advisor approval. Withdrawing from a course after the window but before mid-terms results in a 'W' grade on the transcript. The total load must remain between 16 and 26 credits.",
+    "keywords": [
+      "add drop",
+      "drop course",
+      "withdraw course",
+      "course change",
+      "registration window"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "PLC-001",
+    "category": "Placements",
+    "question": "Which companies visit the campus for placements?",
+    "alternate_phrasings": [
+      "Who are the top recruiters at the college?",
+      "Do product-based companies hire from campus?",
+      "List of companies that came for campus recruitment"
+    ],
+    "answer": "Over 250 companies recruited in the last placement season. Mass recruiters include Infosys, TCS, Wipro, Cognizant, Accenture and HCLTech. Product and core firms include Microsoft, Amazon, Google, Adobe, Qualcomm, Texas Instruments, Bosch, L&T, Mercedes-Benz R&D and Tata Motors. The highest package last year was Rs. 54 LPA and the median was Rs. 7.2 LPA.",
+    "keywords": [
+      "recruiters",
+      "companies",
+      "infosys",
+      "tcs",
+      "wipro",
+      "product companies",
+      "campus placement"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "PLC-002",
+    "category": "Placements",
+    "question": "What is the minimum CGPA required to sit for placements?",
+    "alternate_phrasings": [
+      "Is there a cutoff CGPA for campus interviews?",
+      "Can students with backlogs attend placement drives?",
+      "Eligibility criteria for placement drives"
+    ],
+    "answer": "The university-wide minimum is a CGPA of 6.0 with no active backlogs at the time of the drive. Individual companies may set higher cutoffs (often 7.0 to 8.0) and may also specify minimum 60% in Class 10 and 12. Students with a history of cleared arrears are eligible unless the company states otherwise.",
+    "keywords": [
+      "cgpa cutoff",
+      "placement eligibility",
+      "backlogs",
+      "minimum cgpa",
+      "arrears"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "PLC-003",
+    "category": "Placements",
+    "question": "How do I register for campus placements?",
+    "alternate_phrasings": [
+      "Where do I sign up for the placement process?",
+      "Placement portal registration steps",
+      "Last date to enrol for placements"
+    ],
+    "answer": "Final-year students register on the Corporate & Industry Relations (CIR) placement portal in June before the seventh semester. Upload your resume, verified mark sheets and a passport photo, and pay the one-time registration fee of Rs. 2,000. Only registered students can apply for drives, and you must accept the placement policy before registration is confirmed.",
+    "keywords": [
+      "placement registration",
+      "placement portal",
+      "cir",
+      "enrol",
+      "sign up"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "PLC-004",
+    "category": "Placements",
+    "question": "How can I get a summer internship through the placement cell?",
+    "alternate_phrasings": [
+      "Does the college help third-year students find internships?",
+      "Internship opportunities through CIR",
+      "Summer internship drives for pre-final year"
+    ],
+    "answer": "The placement cell conducts internship drives for pre-final year students from January to April. Companies such as Amazon, Microsoft, Goldman Sachs, Bosch and ISRO centres offer 8 to 12 week summer internships with stipends between Rs. 15,000 and Rs. 1,20,000 per month. Register on the CIR portal under the 'Internship' track to apply.",
+    "keywords": [
+      "summer internship",
+      "internship drive",
+      "stipend",
+      "pre-final year",
+      "third year"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "PLC-005",
+    "category": "Placements",
+    "question": "What is a pre-placement offer (PPO)?",
+    "alternate_phrasings": [
+      "If I get a PPO from my internship can I sit for other companies?",
+      "How do pre placement offers work?",
+      "Converting an internship into a job offer"
+    ],
+    "answer": "A pre-placement offer is a full-time job offer made by a company based on your internship performance. Once you accept a PPO, it is counted as a placement and you can only apply to companies in a higher tier (dream or super-dream) as per the placement policy. You must report the PPO to CIR within 7 days of receiving it.",
+    "keywords": [
+      "ppo",
+      "pre-placement offer",
+      "internship conversion",
+      "job offer"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "PLC-006",
+    "category": "Placements",
+    "question": "Are resumes verified before they are sent to companies?",
+    "alternate_phrasings": [
+      "Who checks my CV for placements?",
+      "What happens if I put false information on my resume?",
+      "Resume verification process"
+    ],
+    "answer": "Yes. Every resume uploaded on the placement portal is verified by the department placement coordinator against official academic records, certificates and project documentation before it is forwarded to recruiters. Any false claim leads to debarment from all further placement activities for that academic year.",
+    "keywords": [
+      "resume",
+      "cv",
+      "verification",
+      "resume verification",
+      "false information"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "PLC-007",
+    "category": "Placements",
+    "question": "Does the college conduct mock interviews and placement training?",
+    "alternate_phrasings": [
+      "Is there any training for aptitude tests?",
+      "How can I prepare for technical interviews?",
+      "Soft skills training before placements"
+    ],
+    "answer": "Yes. The training cell runs a structured programme from the fifth semester: aptitude and reasoning classes, coding practice on the in-house platform, group discussion sessions and soft skills workshops. Mock interviews with alumni and industry volunteers are conducted every Saturday during placement season; book slots through the CIR portal.",
+    "keywords": [
+      "mock interview",
+      "training",
+      "aptitude",
+      "soft skills",
+      "group discussion",
+      "preparation"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "PLC-008",
+    "category": "Placements",
+    "question": "What are the dream and super-dream company rules?",
+    "alternate_phrasings": [
+      "Once I get placed can I apply to another company?",
+      "How does the one student one job policy work?",
+      "Placement tier policy explained"
+    ],
+    "answer": "Companies are classified by CTC: Regular (below Rs. 7 LPA), Dream (Rs. 7 to 15 LPA) and Super-Dream (above Rs. 15 LPA). A student placed in a Regular company may apply to Dream and Super-Dream companies; a student placed in Dream may apply only to Super-Dream. Once placed in Super-Dream, the student exits the process. A maximum of two offers is allowed per student.",
+    "keywords": [
+      "dream company",
+      "super dream",
+      "tier",
+      "one student one job",
+      "placement policy",
+      "ctc"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "PLC-009",
+    "category": "Placements",
+    "question": "How do I contact the placement cell?",
+    "alternate_phrasings": [
+      "Where is the placement office located?",
+      "Email of the training and placement officer",
+      "Placement cell office hours"
+    ],
+    "answer": "The Corporate & Industry Relations (CIR) office is on the ground floor of the Administrative Block, open Monday to Saturday from 9:00 AM to 5:00 PM. You can email placements@vidhya-univ.example or call the extension 2240. Each department also has a faculty placement coordinator listed on the CIR portal.",
+    "keywords": [
+      "placement cell",
+      "cir office",
+      "contact",
+      "placement officer",
+      "email"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "PLC-010",
+    "category": "Placements",
+    "question": "Can I opt out of placements to pursue higher studies?",
+    "alternate_phrasings": [
+      "I want to do an MS abroad, do I have to sit for placements?",
+      "Placement rules for students preparing for GATE or GRE",
+      "Opting out of campus recruitment"
+    ],
+    "answer": "Yes. Students planning higher studies, entrepreneurship or civil services can opt out by submitting the opt-out form on the CIR portal before 31 July of the final year. Opted-out students cannot participate in any placement drive that year. The placement cell's higher studies desk helps with GRE/GATE guidance and recommendation letters.",
+    "keywords": [
+      "higher studies",
+      "opt out",
+      "ms abroad",
+      "gate",
+      "gre",
+      "mtech"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "SCH-001",
+    "category": "Scholarships",
+    "question": "Are merit-based scholarships or fee waivers available?",
+    "alternate_phrasings": [
+      "Do top rankers get a tuition fee concession?",
+      "Scholarship based on entrance exam rank",
+      "Merit fee waiver for first year"
+    ],
+    "answer": "Yes. Based on the entrance exam rank, the top 100 rankers receive a 100% tuition fee waiver, ranks 101 to 500 receive 50%, and ranks 501 to 1500 receive 25%. Students who scored 95% or more in Class 12 PCM also receive a 25% waiver. The waiver is applied automatically at admission.",
+    "keywords": [
+      "merit scholarship",
+      "fee waiver",
+      "rank",
+      "tuition",
+      "concession",
+      "merit"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "SCH-002",
+    "category": "Scholarships",
+    "question": "What CGPA is required to renew my scholarship?",
+    "alternate_phrasings": [
+      "Will I lose my scholarship if my grades drop?",
+      "Scholarship continuation criteria",
+      "Renewal conditions for merit fee waiver"
+    ],
+    "answer": "Merit scholarships are renewed every year if you maintain a CGPA of at least 8.0, have no backlogs, and have no disciplinary actions. If your CGPA falls below 8.0, the scholarship is suspended for the next year and can be reinstated once your CGPA is restored to 8.0 or above.",
+    "keywords": [
+      "scholarship renewal",
+      "renew",
+      "cgpa",
+      "continuation",
+      "criteria",
+      "suspended"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "SCH-003",
+    "category": "Scholarships",
+    "question": "How do I apply for government scholarships like NSP?",
+    "alternate_phrasings": [
+      "Can I get the central sector scholarship?",
+      "National Scholarship Portal application process",
+      "State government post-matric scholarship"
+    ],
+    "answer": "Government scholarships such as the Central Sector Scheme, Post-Matric scholarships for SC/ST/OBC/Minority students and AICTE Pragati (for girls) are applied for on the National Scholarship Portal (NSP) at scholarships.gov.in. After applying online, submit the printout to the Scholarship Cell for institute verification before the portal deadline, usually 31 October.",
+    "keywords": [
+      "nsp",
+      "national scholarship portal",
+      "government scholarship",
+      "post-matric",
+      "pragati",
+      "central sector"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "SCH-004",
+    "category": "Scholarships",
+    "question": "Is there financial aid for students from low-income families?",
+    "alternate_phrasings": [
+      "My family cannot afford the fees, is there any help?",
+      "Need-based scholarship",
+      "Financial support for economically weaker students"
+    ],
+    "answer": "Yes. The Need-Based Financial Aid scheme supports students whose annual family income is below Rs. 5 lakh, covering 25% to 75% of the tuition fee depending on income. Apply through the Scholarship Cell with an income certificate issued by a Tahsildar or above. Applications are reviewed by a committee and decisions are announced within 45 days.",
+    "keywords": [
+      "financial aid",
+      "need-based",
+      "low income",
+      "economically weaker",
+      "ews",
+      "fee support"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "SCH-005",
+    "category": "Scholarships",
+    "question": "Are there research stipends for undergraduate students?",
+    "alternate_phrasings": [
+      "Can I get paid for working on a research project?",
+      "Undergraduate research fellowship",
+      "Stipend for working in a faculty lab"
+    ],
+    "answer": "Yes. Under the Undergraduate Research Fellowship, selected students working on funded faculty projects receive a monthly stipend of Rs. 5,000 for up to 6 months. Calls are announced each semester by the Research Office; selection is based on a proposal, CGPA of 7.5 or above, and an interview.",
+    "keywords": [
+      "research stipend",
+      "fellowship",
+      "research",
+      "undergraduate research",
+      "project"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "SCH-006",
+    "category": "Scholarships",
+    "question": "Do sports players get a scholarship?",
+    "alternate_phrasings": [
+      "Is there a sports quota fee concession?",
+      "Scholarship for state level athletes",
+      "Fee waiver for national level sports"
+    ],
+    "answer": "Yes. Students who have represented the country or state in recognised sports receive 25% to 100% tuition waiver (100% for international, 50% for national, 25% for state level). Recipients must represent the university in inter-university tournaments and maintain at least 85% practice attendance.",
+    "keywords": [
+      "sports scholarship",
+      "athlete",
+      "sports quota",
+      "national level",
+      "state level"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "SCH-007",
+    "category": "Scholarships",
+    "question": "Is there a sibling concession on fees?",
+    "alternate_phrasings": [
+      "My brother is already studying here, do I get a discount?",
+      "Fee discount for twins",
+      "Concession when two children study in the same university"
+    ],
+    "answer": "Yes. When two siblings study concurrently at the university, the younger sibling receives a 10% concession on tuition fees for as long as both are enrolled. Apply at the Accounts Office with both students' ID cards and proof of relationship such as a birth certificate or ration card.",
+    "keywords": [
+      "sibling concession",
+      "brother",
+      "sister",
+      "twins",
+      "discount"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "SCH-008",
+    "category": "Scholarships",
+    "question": "What is the deadline to apply for scholarships?",
+    "alternate_phrasings": [
+      "When is the last date for the scholarship application?",
+      "By when should I submit scholarship forms?",
+      "Scholarship application dates"
+    ],
+    "answer": "Institutional scholarship applications (need-based aid, sports and sibling concessions) must be submitted by 30 September for the odd semester. The NSP and state scholarship deadline is usually 31 October. Late applications are not considered for that academic year.",
+    "keywords": [
+      "scholarship deadline",
+      "last date",
+      "application dates",
+      "scholarship form"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "SCH-009",
+    "category": "Scholarships",
+    "question": "Which income certificate is required for scholarship applications?",
+    "alternate_phrasings": [
+      "What proof of family income should I submit?",
+      "Who should issue the income certificate?",
+      "Is a salary slip enough as income proof?"
+    ],
+    "answer": "Submit an income certificate issued by a Revenue Officer (Tahsildar or above) for the current financial year, showing the total annual income of the family. For salaried parents, also attach Form 16 or the latest ITR. Salary slips alone are not accepted. Certificates older than 12 months will be rejected.",
+    "keywords": [
+      "income certificate",
+      "income proof",
+      "tahsildar",
+      "itr",
+      "form 16",
+      "family income"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "SCH-010",
+    "category": "Scholarships",
+    "question": "When will the scholarship amount be credited?",
+    "alternate_phrasings": [
+      "I have not received my scholarship money yet",
+      "Scholarship disbursement timeline",
+      "How is the scholarship paid?"
+    ],
+    "answer": "Institutional fee waivers are adjusted directly against your semester fee. Government scholarships (NSP and state) are credited by the government to the student's Aadhaar-linked bank account through DBT, usually between January and April. Track the status on the NSP portal and contact the Scholarship Cell if the payment is delayed beyond 30 June.",
+    "keywords": [
+      "disbursement",
+      "credited",
+      "scholarship amount",
+      "dbt",
+      "bank account",
+      "payment"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "EXM-001",
+    "category": "Examinations",
+    "question": "What is the weightage of mid-term and end-semester exams?",
+    "alternate_phrasings": [
+      "How are internal marks calculated?",
+      "Marks split between internal assessment and final exam",
+      "How much do mid-terms contribute to the final grade?"
+    ],
+    "answer": "For theory courses, continuous internal evaluation carries 50% (two mid-term tests of 15% each, plus 20% for assignments, quizzes and the course project) and the end-semester examination carries 50%. A minimum of 40% in the end-semester exam and 50% overall is required to pass the course.",
+    "keywords": [
+      "mid-term",
+      "end-semester",
+      "weightage",
+      "internal marks",
+      "assessment",
+      "pass mark"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "EXM-002",
+    "category": "Examinations",
+    "question": "How do I download my hall ticket?",
+    "alternate_phrasings": [
+      "Where can I get my exam admit card?",
+      "My hall ticket is not showing on the portal",
+      "Admit card for end semester exams"
+    ],
+    "answer": "Hall tickets are released on the examination portal one week before the end-semester exams. Log in with your roll number, go to Examinations > Hall Ticket, and download the PDF. Hall tickets are withheld for students with attendance shortage or pending fee dues; clear the dues at the Accounts Office and it will be released within 24 hours.",
+    "keywords": [
+      "hall ticket",
+      "admit card",
+      "download",
+      "exam portal",
+      "withheld"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "EXM-003",
+    "category": "Examinations",
+    "question": "What are supplementary or arrear exams?",
+    "alternate_phrasings": [
+      "I failed a subject, when can I rewrite it?",
+      "How do I clear my backlog?",
+      "Supplementary exam registration"
+    ],
+    "answer": "Students who fail a course (F grade) or are absent can appear in the supplementary examination held in June/July, or in the next regular end-semester exam. Register on the exam portal and pay Rs. 1,000 per course. Internal marks are carried over. The maximum grade awarded for a supplementary attempt is A.",
+    "keywords": [
+      "supplementary",
+      "arrear",
+      "backlog",
+      "failed",
+      "re-exam",
+      "f grade"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "EXM-004",
+    "category": "Examinations",
+    "question": "Can I take a make-up exam if I was sick during exams?",
+    "alternate_phrasings": [
+      "I missed my exam due to hospitalisation",
+      "Re-exam on medical grounds",
+      "What if I fall ill on the exam day?"
+    ],
+    "answer": "Yes. If you miss a mid-term or end-semester exam due to hospitalisation or serious illness, apply to the Controller of Examinations within 3 days with a medical certificate from a registered medical practitioner and hospital records. If approved, you can take the make-up exam, which is held within 30 days, and it will be treated as a regular attempt.",
+    "keywords": [
+      "make-up exam",
+      "medical",
+      "sick",
+      "illness",
+      "hospital",
+      "missed exam",
+      "medical certificate"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "EXM-005",
+    "category": "Examinations",
+    "question": "What are the penalties for malpractice in exams?",
+    "alternate_phrasings": [
+      "What happens if I am caught copying in the exam?",
+      "Punishment for carrying a phone into the exam hall",
+      "Exam cheating rules"
+    ],
+    "answer": "Malpractice cases are reviewed by the Examination Disciplinary Committee. Possession of unauthorised material or a mobile phone results in cancellation of that paper. Copying or communicating leads to cancellation of all papers in that semester. Impersonation or repeated offences can lead to debarment for up to two semesters or expulsion.",
+    "keywords": [
+      "malpractice",
+      "copying",
+      "cheating",
+      "penalty",
+      "mobile phone",
+      "debarment"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "EXM-006",
+    "category": "Examinations",
+    "question": "What is the grading scale used in the university?",
+    "alternate_phrasings": [
+      "What does an O grade mean?",
+      "Marks range for A+ grade",
+      "Grade letters and their points"
+    ],
+    "answer": "The university follows a 10-point absolute grading scale: O (90 to 100, 10 points), A+ (80 to 89, 9 points), A (70 to 79, 8 points), B+ (60 to 69, 7 points), B (55 to 59, 6 points), C (50 to 54, 5 points), P (40 to 49, 4 points, Pass) and F (below 40, Fail). 'I' indicates incomplete and 'W' indicates withdrawal.",
+    "keywords": [
+      "grading scale",
+      "grade",
+      "o grade",
+      "a+",
+      "grade points",
+      "letter grade"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "EXM-007",
+    "category": "Examinations",
+    "question": "When is the exam timetable released?",
+    "alternate_phrasings": [
+      "Where can I see the date sheet for the end semester exams?",
+      "Exam schedule release date",
+      "When will the exam dates be announced?"
+    ],
+    "answer": "The tentative end-semester exam timetable is released on the examination portal four weeks before the exams start, and the final timetable two weeks before. Mid-term timetables are released by departments one week in advance. Notifications are also sent to your registered email and the student app.",
+    "keywords": [
+      "exam timetable",
+      "date sheet",
+      "schedule",
+      "exam dates",
+      "release"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "EXM-008",
+    "category": "Examinations",
+    "question": "Are calculators allowed in exams?",
+    "alternate_phrasings": [
+      "Can I use a scientific calculator in the exam hall?",
+      "Is a programmable calculator permitted?",
+      "Calculator rules for exams"
+    ],
+    "answer": "Only non-programmable scientific calculators (such as the Casio fx-991 series) are permitted where the question paper allows them. Programmable calculators, graphing calculators, smart watches and mobile phones are strictly prohibited. Calculators cannot be shared between students during the exam.",
+    "keywords": [
+      "calculator",
+      "scientific calculator",
+      "programmable",
+      "exam hall rules"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "EXM-009",
+    "category": "Examinations",
+    "question": "When will I receive my grade card?",
+    "alternate_phrasings": [
+      "How do I get my semester mark sheet?",
+      "When are grade sheets issued?",
+      "Consolidated grade card for all semesters"
+    ],
+    "answer": "Provisional results are published on the examination portal within 30 days of the last exam. Digital grade cards are uploaded to DigiLocker and printed grade cards are distributed through departments within 45 days. A consolidated grade card is issued with the degree certificate after course completion.",
+    "keywords": [
+      "grade card",
+      "mark sheet",
+      "result",
+      "digilocker",
+      "transcript"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "EXM-010",
+    "category": "Examinations",
+    "question": "What is the fee for revaluation of exam papers?",
+    "alternate_phrasings": [
+      "How much does it cost to apply for re-evaluation?",
+      "Charges for getting a photocopy of my answer sheet",
+      "Revaluation fees per subject"
+    ],
+    "answer": "The fee is Rs. 300 per course for a photocopy of the answer script, Rs. 200 per course for rechecking of totals and Rs. 750 per course for full revaluation. If the revaluation increases your grade, the revaluation fee is refunded. Fees are paid online on the examination portal within the 7-day application window.",
+    "keywords": [
+      "revaluation fee",
+      "re-evaluation",
+      "photocopy fee",
+      "rechecking fee",
+      "charges"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "CMP-001",
+    "category": "Campus Facilities",
+    "question": "What are the central library timings?",
+    "alternate_phrasings": [
+      "Is the library open on Sundays?",
+      "Until what time can I study in the library?",
+      "Library opening hours during exams"
+    ],
+    "answer": "The central library is open from 8:00 AM to 10:00 PM on weekdays and 9:00 AM to 5:00 PM on Saturdays, Sundays and holidays. During end-semester exams the reading hall stays open 24 hours. Students can borrow up to 6 books for 14 days and access IEEE, Springer and ScienceDirect journals remotely through the library portal.",
+    "keywords": [
+      "library",
+      "library timings",
+      "reading hall",
+      "books",
+      "journals",
+      "opening hours"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "CMP-002",
+    "category": "Campus Facilities",
+    "question": "What are the hostel curfew timings and Wi-Fi rules?",
+    "alternate_phrasings": [
+      "By what time should I return to the hostel?",
+      "Is there internet in the hostel rooms?",
+      "Hostel in-time and Wi-Fi access"
+    ],
+    "answer": "The hostel in-time is 9:30 PM for all students; late entry requires prior permission from the warden. Campus Wi-Fi (VIDHYA-NET) is available in all hostel rooms and common areas, with 100 Mbps per user, accessible using your university credentials. Wi-Fi in hostels is switched off from 1:00 AM to 5:00 AM except during exams.",
+    "keywords": [
+      "hostel curfew",
+      "in-time",
+      "wi-fi",
+      "internet",
+      "warden",
+      "hostel rules"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "CMP-003",
+    "category": "Campus Facilities",
+    "question": "Is there a medical center or ambulance on campus?",
+    "alternate_phrasings": [
+      "Where can I see a doctor on campus?",
+      "What should I do in a medical emergency?",
+      "Campus hospital and ambulance number"
+    ],
+    "answer": "The campus Health Centre is open 24/7 with a resident doctor, nursing staff and a pharmacy. Two ambulances are on standby at all times; call the 24-hour emergency extension 1081. Consultations are free for students, and serious cases are referred to the partner multi-speciality hospital 5 km away.",
+    "keywords": [
+      "medical center",
+      "health centre",
+      "ambulance",
+      "doctor",
+      "emergency",
+      "hospital"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "CMP-004",
+    "category": "Campus Facilities",
+    "question": "Is there a college bus or shuttle service?",
+    "alternate_phrasings": [
+      "How do day scholars travel to campus?",
+      "Bus routes and transport fee",
+      "Is there a shuttle between hostels and academic blocks?"
+    ],
+    "answer": "Free electric shuttles run every 10 minutes between hostels, academic blocks, the library and the main gate from 7:00 AM to 9:00 PM. For day scholars, university buses operate on 25 routes covering a 40 km radius; the transport fee is Rs. 28,000 per year. Register for a bus pass on the student portal.",
+    "keywords": [
+      "bus",
+      "shuttle",
+      "transport",
+      "day scholar",
+      "bus routes",
+      "commute"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "CMP-005",
+    "category": "Campus Facilities",
+    "question": "What sports and gym facilities are available?",
+    "alternate_phrasings": [
+      "Is there a gym on campus?",
+      "Does the college have a swimming pool?",
+      "Timings of the sports complex"
+    ],
+    "answer": "The sports complex has a gym, an Olympic-size swimming pool, indoor courts for badminton, basketball and table tennis, a cricket ground, a football field and a 400 m synthetic track. It is open from 5:30 AM to 9:00 PM. Gym access is free for students with their ID card; the pool requires a one-time registration of Rs. 1,500 per year.",
+    "keywords": [
+      "sports",
+      "gym",
+      "swimming pool",
+      "sports complex",
+      "fitness",
+      "playground"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "CMP-006",
+    "category": "Campus Facilities",
+    "question": "What are the mess and cafeteria timings?",
+    "alternate_phrasings": [
+      "When is breakfast served in the mess?",
+      "Is there a canteen open late at night?",
+      "Food court timings"
+    ],
+    "answer": "Hostel mess timings: breakfast 7:00 to 9:00 AM, lunch 12:00 to 2:00 PM, snacks 4:30 to 5:30 PM and dinner 7:30 to 9:30 PM. The central food court operates from 8:00 AM to 10:00 PM, and a night canteen near the hostels is open until 1:00 AM. Both vegetarian and non-vegetarian options are available.",
+    "keywords": [
+      "mess",
+      "cafeteria",
+      "canteen",
+      "food court",
+      "breakfast",
+      "dinner",
+      "food"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "CMP-007",
+    "category": "Campus Facilities",
+    "question": "Do students have access to high-performance computing labs?",
+    "alternate_phrasings": [
+      "Can I use GPUs for my deep learning project?",
+      "Is there a supercomputing facility?",
+      "Access to GPU servers for research"
+    ],
+    "answer": "Yes. The Centre for Computational Engineering has a high-performance computing cluster with NVIDIA A100 GPU nodes, open to students working on approved projects. Request access through your faculty guide on the HPC portal; jobs are scheduled via SLURM. The computing labs in each block are open until 10:00 PM on weekdays.",
+    "keywords": [
+      "hpc",
+      "gpu",
+      "computing lab",
+      "supercomputer",
+      "deep learning",
+      "server"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "CMP-008",
+    "category": "Campus Facilities",
+    "question": "Is there an ATM or bank on campus?",
+    "alternate_phrasings": [
+      "Where can I withdraw cash inside the campus?",
+      "Bank branch in the university",
+      "Can I open a bank account on campus?"
+    ],
+    "answer": "Yes. A State Bank of India branch operates in the Shopping Complex from 10:00 AM to 4:00 PM on weekdays, and ATMs of SBI, Canara Bank and Federal Bank are available 24/7 near the main gate and the hostel zone. New students can open a zero-balance student account at the branch during orientation week.",
+    "keywords": [
+      "atm",
+      "bank",
+      "cash",
+      "sbi",
+      "bank account",
+      "banking"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "CMP-009",
+    "category": "Campus Facilities",
+    "question": "Are laundry services available in the hostels?",
+    "alternate_phrasings": [
+      "Who washes clothes in the hostel?",
+      "Washing machine facility in hostels",
+      "Laundry charges for hostel students"
+    ],
+    "answer": "Each hostel has coin-free washing machines that can be booked through the hostel app, available from 6:00 AM to 11:00 PM. A professional laundry service also collects clothes from hostel blocks twice a week, with a monthly subscription of Rs. 600 for up to 40 clothes; ironing is included.",
+    "keywords": [
+      "laundry",
+      "washing machine",
+      "clothes",
+      "ironing",
+      "hostel services"
+    ],
+    "last_updated": "2026-12-15"
+  },
+  {
+    "id": "CMP-010",
+    "category": "Campus Facilities",
+    "question": "How is campus security handled and how do I raise a grievance?",
+    "alternate_phrasings": [
+      "Who do I contact if I feel unsafe on campus?",
+      "How do I file a complaint against ragging?",
+      "Online grievance redressal portal"
+    ],
+    "answer": "The campus is protected 24/7 by trained security staff, CCTV coverage and controlled entry gates; call the security control room at extension 100 at any time. Complaints about ragging, harassment or facilities can be filed on the online Grievance Portal or the national anti-ragging helpline 1800-180-5522. Every grievance is acknowledged within 24 hours and resolved within 7 working days. The Anti-Ragging Committee and Internal Complaints Committee handle serious cases.",
+    "keywords": [
+      "security",
+      "grievance",
+      "complaint",
+      "ragging",
+      "harassment",
+      "24/7",
+      "safety"
+    ],
+    "last_updated": "2026-12-15"
+  }
+]

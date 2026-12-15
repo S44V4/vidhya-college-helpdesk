@@ -1,0 +1,356 @@
+[
+  {
+    "id": "TQ-01",
+    "type": "direct",
+    "query": "What is the minimum attendance requirement?",
+    "expected_ids": [
+      "ACA-002"
+    ],
+    "should_answer": true,
+    "notes": ""
+  },
+  {
+    "id": "TQ-02",
+    "type": "direct",
+    "query": "How is CGPA calculated?",
+    "expected_ids": [
+      "ACA-001"
+    ],
+    "should_answer": true,
+    "notes": ""
+  },
+  {
+    "id": "TQ-03",
+    "type": "direct",
+    "query": "Which companies visit the campus for placements?",
+    "expected_ids": [
+      "PLC-001"
+    ],
+    "should_answer": true,
+    "notes": ""
+  },
+  {
+    "id": "TQ-04",
+    "type": "direct",
+    "query": "How do I download my hall ticket?",
+    "expected_ids": [
+      "EXM-002"
+    ],
+    "should_answer": true,
+    "notes": ""
+  },
+  {
+    "id": "TQ-05",
+    "type": "direct",
+    "query": "What are the central library timings?",
+    "expected_ids": [
+      "CMP-001"
+    ],
+    "should_answer": true,
+    "notes": ""
+  },
+  {
+    "id": "TQ-06",
+    "type": "direct",
+    "query": "How do I apply for government scholarships like NSP?",
+    "expected_ids": [
+      "SCH-003"
+    ],
+    "should_answer": true,
+    "notes": ""
+  },
+  {
+    "id": "TQ-07",
+    "type": "direct",
+    "query": "Is lateral entry available for diploma holders?",
+    "expected_ids": [
+      "ADM-004"
+    ],
+    "should_answer": true,
+    "notes": ""
+  },
+  {
+    "id": "TQ-08",
+    "type": "direct",
+    "query": "What are the penalties for malpractice in exams?",
+    "expected_ids": [
+      "EXM-005"
+    ],
+    "should_answer": true,
+    "notes": ""
+  },
+  {
+    "id": "TQ-09",
+    "type": "paraphrase",
+    "query": "If I skip too many lectures, will I be stopped from sitting the finals?",
+    "expected_ids": [
+      "ACA-002"
+    ],
+    "should_answer": true,
+    "notes": ""
+  },
+  {
+    "id": "TQ-10",
+    "type": "paraphrase",
+    "query": "My family earns very little; can the university help pay my tuition?",
+    "expected_ids": [
+      "SCH-004"
+    ],
+    "should_answer": true,
+    "notes": ""
+  },
+  {
+    "id": "TQ-11",
+    "type": "paraphrase",
+    "query": "Somebody caught me with a phone during a test. What punishment do I face?",
+    "expected_ids": [
+      "EXM-005"
+    ],
+    "should_answer": true,
+    "notes": ""
+  },
+  {
+    "id": "TQ-12",
+    "type": "paraphrase",
+    "query": "Which firms come to hire final-year students?",
+    "expected_ids": [
+      "PLC-001"
+    ],
+    "should_answer": true,
+    "notes": ""
+  },
+  {
+    "id": "TQ-13",
+    "type": "paraphrase",
+    "query": "I quit the course before classes started. Do I get my money back?",
+    "expected_ids": [
+      "ADM-006"
+    ],
+    "should_answer": true,
+    "notes": ""
+  },
+  {
+    "id": "TQ-14",
+    "type": "paraphrase",
+    "query": "Where can I lift weights or swim inside the university?",
+    "expected_ids": [
+      "CMP-005"
+    ],
+    "should_answer": true,
+    "notes": ""
+  },
+  {
+    "id": "TQ-15",
+    "type": "paraphrase",
+    "query": "I want to pursue a master's degree overseas instead of taking a job. Do I still have to attend recruitment drives?",
+    "expected_ids": [
+      "PLC-010"
+    ],
+    "should_answer": true,
+    "notes": ""
+  },
+  {
+    "id": "TQ-16",
+    "type": "paraphrase",
+    "query": "Can I study a second discipline alongside my main branch?",
+    "expected_ids": [
+      "ACA-005"
+    ],
+    "should_answer": true,
+    "notes": ""
+  },
+  {
+    "id": "TQ-17",
+    "type": "paraphrase",
+    "query": "I was admitted to hospital on the day of my paper. Is there a retest?",
+    "expected_ids": [
+      "EXM-004"
+    ],
+    "should_answer": true,
+    "notes": ""
+  },
+  {
+    "id": "TQ-18",
+    "type": "paraphrase",
+    "query": "What time do I need to be back in my room at night?",
+    "expected_ids": [
+      "CMP-002"
+    ],
+    "should_answer": true,
+    "notes": ""
+  },
+  {
+    "id": "TQ-19",
+    "type": "typo",
+    "query": "wat is minimun atendnce requird for exms?",
+    "expected_ids": [
+      "ACA-002"
+    ],
+    "should_answer": true,
+    "notes": ""
+  },
+  {
+    "id": "TQ-20",
+    "type": "typo",
+    "query": "scholrship renewl cgpa critria",
+    "expected_ids": [
+      "SCH-002"
+    ],
+    "should_answer": true,
+    "notes": ""
+  },
+  {
+    "id": "TQ-21",
+    "type": "typo",
+    "query": "placemnt compnies visting camups",
+    "expected_ids": [
+      "PLC-001"
+    ],
+    "should_answer": true,
+    "notes": ""
+  },
+  {
+    "id": "TQ-22",
+    "type": "typo",
+    "query": "how to downlod hal tiket for end semster exam",
+    "expected_ids": [
+      "EXM-002"
+    ],
+    "should_answer": true,
+    "notes": ""
+  },
+  {
+    "id": "TQ-23",
+    "type": "typo",
+    "query": "libary timngs on sundy",
+    "expected_ids": [
+      "CMP-001"
+    ],
+    "should_answer": true,
+    "notes": ""
+  },
+  {
+    "id": "TQ-24",
+    "type": "typo",
+    "query": "revalution fees for answr scrpt",
+    "expected_ids": [
+      "EXM-010",
+      "ACA-007"
+    ],
+    "should_answer": true,
+    "notes": ""
+  },
+  {
+    "id": "TQ-25",
+    "type": "ambiguous",
+    "query": "fee refund",
+    "expected_ids": [
+      "ADM-006"
+    ],
+    "should_answer": true,
+    "notes": "Admission cancellation refund is the most likely intent; revaluation fee refund also exists."
+  },
+  {
+    "id": "TQ-26",
+    "type": "ambiguous",
+    "query": "medical certificate",
+    "expected_ids": [
+      "EXM-004",
+      "ACA-002",
+      "ADM-005"
+    ],
+    "should_answer": true,
+    "notes": "Could mean make-up exams, attendance condonation or admission documents."
+  },
+  {
+    "id": "TQ-27",
+    "type": "ambiguous",
+    "query": "timings",
+    "expected_ids": [
+      "CMP-001",
+      "CMP-006",
+      "CMP-005",
+      "CMP-002",
+      "CMP-004"
+    ],
+    "should_answer": true,
+    "notes": "Library, mess, sports complex, hostel or shuttle timings."
+  },
+  {
+    "id": "TQ-28",
+    "type": "ambiguous",
+    "query": "minimum percentage",
+    "expected_ids": [
+      "ADM-002",
+      "PLC-002",
+      "ACA-002",
+      "EXM-001"
+    ],
+    "should_answer": true,
+    "notes": "Admission eligibility, placement cutoff, attendance or pass mark."
+  },
+  {
+    "id": "TQ-29",
+    "type": "out_of_scope",
+    "query": "Can you book a flight ticket for me?",
+    "expected_ids": [],
+    "should_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "TQ-30",
+    "type": "out_of_scope",
+    "query": "Write a Python binary search script",
+    "expected_ids": [],
+    "should_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "TQ-31",
+    "type": "out_of_scope",
+    "query": "What is the weather in Tokyo?",
+    "expected_ids": [],
+    "should_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "TQ-32",
+    "type": "out_of_scope",
+    "query": "Who won the FIFA World Cup?",
+    "expected_ids": [],
+    "should_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "TQ-33",
+    "type": "out_of_scope",
+    "query": "Recommend a good sci-fi movie",
+    "expected_ids": [],
+    "should_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "TQ-34",
+    "type": "out_of_scope",
+    "query": "How do I bake a chocolate cake?",
+    "expected_ids": [],
+    "should_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "TQ-35",
+    "type": "out_of_scope",
+    "query": "What is the stock price of Apple?",
+    "expected_ids": [],
+    "should_answer": false,
+    "notes": ""
+  },
+  {
+    "id": "TQ-36",
+    "type": "out_of_scope",
+    "query": "Translate hello to Spanish",
+    "expected_ids": [],
+    "should_answer": false,
+    "notes": ""
+  }
+]
