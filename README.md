@@ -8,17 +8,19 @@ Everything runs locally with free, open-source libraries. There are no paid APIs
 
 ## Demo
 
-▶️ **[Watch the 3.5-minute demo video](docs/demo/ask_vidhya_demo.mp4)** (on-screen captions; covers every feature below)
+▶️ **[Watch the 2.5-minute demo video](docs/demo/ask_vidhya_demo.mp4)** (on-screen captions; covers every feature below)
 
-| Ask a question | Typos fixed, with the full NLP trace |
+The app has two pages. **Helpdesk** is what a student sees: a plain chat that answers in everyday language, shows the category and match score, and offers related questions. **Staff console** is for the helpdesk team and reviewers: the knowledge base editor, the matching settings, the evaluation dashboard and an explanation of how matching works.
+
+| Students ask in their own words | Typos are fixed quietly ("Showing results for…") |
 | --- | --- |
 | ![Home](docs/images/01_home.png) | ![Typo answer](docs/images/02_typo_answer.png) |
-| **Off-topic questions are declined, with suggestions** | **Close calls get "did you mean" buttons** |
-| ![Out of scope](docs/images/04_out_of_scope.png) | ![Ambiguous](docs/images/05_ambiguous.png) |
-| **Knowledge base explorer and live editor** | **Evaluation dashboard** |
+| **Off-topic questions are declined politely** | **Related questions under every answer** |
+| ![Out of scope](docs/images/04_out_of_scope.png) | ![Related questions](docs/images/05_related_questions.png) |
+| **Staff console: knowledge base explorer and editor** | **Staff console: evaluation dashboard** |
 | ![KB explorer](docs/images/06_kb_explorer.png) | ![Evaluation](docs/images/08_evaluation.png) |
 
-More screenshots (paraphrase, adding a Q&A, the "How it works" tab, the sidebar controls) are in [`docs/images/`](docs/images/).
+More screenshots (a paraphrase, adding a Q&A and asking about it straight away, the matching settings, the staff "matching details" view, and the "How it works" tab) are in [`docs/images/`](docs/images/).
 
 ## Results at a glance
 
@@ -48,17 +50,17 @@ Not one out-of-scope query got an answer. All four errors are in-scope questions
 
 - **Knowledge base:** 60 realistic Q&A pairs (10 per category), each with alternate phrasings, keywords and a `last_updated` date. Schema validation catches missing fields, bad categories, empty strings, duplicate IDs and duplicate questions.
 - **Extend it without touching code:** add Q&As from the Streamlit form, by bulk JSON/CSV upload, from the CLI (`python -m src.kb_manager add ...`), or by editing `data/knowledge_base.json` by hand. The index and embedding cache rebuild automatically when the content changes.
-- **NLP pipeline:** Unicode/case normalisation that keeps domain tokens (`75%`, `a+`, `wi-fi`, `24/7`, `b.tech`), stopword removal that keeps question words and negations, rapidfuzz typo correction against a vocabulary built from the knowledge base, and WordNet lemmatisation. A full trace of each step is returned.
+- **NLP pipeline:** Unicode/case normalisation that keeps domain tokens (`75%`, `a+`, `wi-fi`, `24/7`, `b.tech`), stopword removal that keeps question words and negations, rapidfuzz typo correction against a vocabulary built from the knowledge base (including swapped letters such as `hostle` → `hostel`), and WordNet lemmatisation. A full trace of each step is returned.
 - **Hybrid retrieval:** `score = α · semantic + (1 − α) · tfidf`. The semantic score is the best cosine similarity over the question *and* each of its alternate phrasings. TF-IDF uses unigrams and bigrams.
 - **Confidence and fallback:** below the threshold the assistant says it doesn't know (and suggests close topics if there are any). When the best answer from another category scores within the ambiguity margin, the query is flagged as ambiguous and the top 3 are shown for clarification.
-- **Streamlit app ("Ask Vidhya"):** a custom-themed UI with four tabs.
-  - *Ask Vidhya:* topic tiles and one-click demo chips. Each answer card shows the category, a confidence label and the hybrid / semantic / TF-IDF scores. Close calls get "did you mean" buttons and off-topic questions get suggestions, both clickable. A visual NLP trace shows struck-through typos and dropped stopwords. Thumbs up/down feedback is logged for active learning.
-  - *Knowledge base:* category filters, search, a row-detail view, a validated add form, bulk JSON/CSV upload with a template, and export.
-  - *Evaluation:* KPI cards, accuracy by type, threshold and α sweeps, a spelling ablation, and the error analysis.
-  - *How it works:* the architecture diagram, formulas and decision rules.
-  - Sidebar sliders change the threshold, α, ambiguity margin and spelling correction live, with a one-click reset to the calibrated defaults.
+- **Streamlit app, two pages (top navigation):**
+  - *Helpdesk (students):* a warm, uncluttered chat. Topic cards and popular questions to start, chat bubbles, and under each answer just the category and match score the brief asks for. Typos show a search-engine style "Showing results for…" line. Related questions (the other top-3 matches) and "did you mean" options are one tap away, off-topic questions get a polite refusal with the helpdesk office's details, and thumbs up/down feedback is logged for review.
+  - *Staff console → Knowledge base:* category filters, search, a row-detail view, a validated add form, bulk JSON/CSV upload with a template, and export.
+  - *Staff console → Evaluation:* KPI cards, accuracy by type, threshold and α sweeps, a spelling ablation, and the error analysis.
+  - *Staff console → Matching settings:* threshold, α, ambiguity margin and spelling correction, changed live with a one-click reset to the calibrated defaults, plus a switch that shows a "matching details" panel (top-3 scores, spelling fixes, lemmas) under every answer in the student chat.
+  - *Staff console → How it works:* the architecture diagram, formulas and decision rules.
 - **Evaluation:** overall accuracy, top-1, Recall@3, MRR, out-of-scope precision/recall/F1, accuracy per query type, a threshold sweep from 0.35 to 0.65, an α sweep, a spelling-correction ablation, and an automatic error analysis.
-- **Tests:** 42 pytest tests covering preprocessing, KB validation and persistence, import/export, retrieval ranking, threshold/ambiguity logic, hot reload, the out-of-scope fallback and the metric maths.
+- **Tests:** 43 pytest tests covering preprocessing, KB validation and persistence, import/export, retrieval ranking, threshold/ambiguity logic, hot reload, the out-of-scope fallback and the metric maths.
 
 ## Architecture
 
@@ -103,7 +105,8 @@ vidhya-college-helpdesk/
 │   ├── preprocessor.py         # TextPreprocessor and PreprocessingTrace
 │   ├── retriever.py            # HybridRetriever and RetrievalResult
 │   ├── evaluator.py            # benchmark, sweeps, error analysis (+ CLI)
-│   └── ui_components.py        # CSS theme layer and HTML answer cards for the app
+│   ├── student_ui.py           # look and feel of the student Helpdesk page
+│   └── ui_components.py        # CSS and HTML helpers for the Staff console
 ├── tests/test_pipeline.py      # pytest suite
 ├── docs/
 │   ├── TECHNICAL_REPORT.md
@@ -135,7 +138,7 @@ On first run the app downloads `sentence-transformers/all-MiniLM-L6-v2` (about 9
 python -m nltk.downloader stopwords wordnet omw-1.4 words
 ```
 
-On a machine with no internet access, copy the model folder over and point the app at it: `export VIDHYA_EMBEDDING_MODEL=/path/to/all-MiniLM-L6-v2`. If the model can't be loaded at all, the app falls back to a weaker character n-gram encoder and shows a warning in the sidebar rather than crashing.
+On a machine with no internet access, copy the model folder over and point the app at it: `export VIDHYA_EMBEDDING_MODEL=/path/to/all-MiniLM-L6-v2`. If the model can't be loaded at all, the app falls back to a weaker character n-gram encoder and shows a warning in Staff console → Matching settings rather than crashing.
 
 ## Running
 
@@ -151,7 +154,7 @@ Evaluator options: `--threshold 0.45`, `--alpha 1.0`, `--no-spell`, `--no-write`
 
 All four routes validate the entry first. Saves are all-or-nothing and atomic, and IDs such as `ACA-011` are generated automatically.
 
-1. **Streamlit:** Knowledge base tab → *Add a new Q&A pair* (Validate, save and re-index), or *Bulk upload* a JSON/CSV file.
+1. **Streamlit:** Staff console → Knowledge base → *Add a new Q&A pair* (Validate, save and re-index), or *Bulk upload* a JSON/CSV file.
 2. **CLI:**
    ```bash
    python -m src.kb_manager add --category Academics \

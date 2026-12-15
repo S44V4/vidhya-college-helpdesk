@@ -28,6 +28,7 @@ from functools import lru_cache
 from typing import Iterable
 
 from rapidfuzz import fuzz, process
+from rapidfuzz.distance import OSA
 
 from src import config
 
@@ -228,6 +229,13 @@ class TextPreprocessor:
             scorer=fuzz.ratio,
             score_cutoff=self.similarity_threshold,
         )
+        if match is None and len(token) >= 5:
+            # Swapped letters ("hostle", "recieve") score below the ratio cut-off
+            # even though they are one keystroke away, so accept a single
+            # edit (insert, delete, substitute or adjacent swap) for longer words.
+            near = process.extractOne(token, self._vocab_list, scorer=OSA.distance, score_cutoff=1)
+            if near is not None:
+                match = (near[0], fuzz.ratio(token, near[0]), near[2])
         if match is None:
             return None
         candidate, score, _ = match
@@ -239,7 +247,8 @@ class TextPreprocessor:
         A token is only replaced when it is at least ``min_token_length``
         characters, unknown to both the domain vocabulary and the English
         dictionary, and at least ``similarity_threshold`` similar (normalised
-        Levenshtein/Indel ratio) to a domain word.
+        Levenshtein/Indel ratio) to a domain word, or (for words of 5+ letters)
+        a single edit or adjacent-letter swap away from one.
 
         Returns:
             The corrected tokens and a list of ``{original, corrected, score}``.

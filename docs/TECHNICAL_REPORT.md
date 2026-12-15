@@ -57,7 +57,7 @@ Each field does a job in retrieval:
 | Step | What it does | Why |
 | --- | --- | --- |
 | 1. Normalise | Unicode NFKC, smart-quote mapping, lower-case, then keep tokens matching `[a-z0-9]+([-/.][a-z0-9]+)*[%+]?` | removes noise but keeps `75%`, `a+`, `wi-fi`, `24/7`, `b.tech` intact |
-| 2. Spell-correct | rapidfuzz `extractOne` with the normalised Levenshtein (Indel) ratio against a **domain vocabulary**: every KB token plus common college terms. Corrects only tokens of length ≥ 4 that are unknown to the domain vocabulary, the stopword list and the NLTK English word list, at similarity ≥ 84 | corrections can only move *towards* words the system can match, and valid English words are never "fixed" |
+| 2. Spell-correct | rapidfuzz `extractOne` with the normalised Levenshtein (Indel) ratio against a **domain vocabulary**: every KB token plus common college terms. Corrects only tokens of length ≥ 4 that are unknown to the domain vocabulary, the stopword list and the NLTK English word list, at similarity ≥ 84. Words of 5+ letters that miss the ratio cut-off are still corrected when they are exactly one edit or one adjacent-letter swap (optimal string alignment distance 1) from a domain word, because swaps such as `hostle → hostel` score only 83.3 | corrections can only move *towards* words the system can match, and valid English words are never "fixed" |
 | 3. Stopwords | NLTK English stopwords **minus** `what, when, where, who, why, how, which, not, no, without, minimum, maximum, before, after, during, above, below` | keeps question intent and polarity ("minimum CGPA", "not allowed") |
 | 4. Lemmatise | WordNet, noun then verb, skipping tokens of 3 characters or fewer and tokens containing digits or symbols | `companies → company`, `calculated → calculate`, while `24/7` and `wi-fi` stay as they are |
 
@@ -119,7 +119,7 @@ Both signals are cosines in [0, 1] (negative semantic cosines are clipped), so t
 Let $s_1$ be the best hybrid score and $s_{\neg c}$ the best score among entries in a **different category** from the top match.
 
 1. $s_1 < \tau$ (τ = 0.40): **fallback**. The answer is a polite refusal with a reason. If some candidates score above 0.30, they are shown as "closest topics" (labelled *Low confidence*); otherwise the label is *Out of scope*.
-2. $s_1 \ge \tau$ and $s_1 - s_{\neg c} < m$ (m = 0.05): **answer, but flag as ambiguous**. The UI opens the top-3 panel so the student can pick. Comparing against the best entry from another category, rather than simply the second-ranked entry, means two neighbouring entries of the *same* topic (for example the two revaluation entries) don't trigger a clarification on their own.
+2. $s_1 \ge \tau$ and $s_1 - s_{\neg c} < m$ (m = 0.05): **answer, but flag as ambiguous**. The student chat offers the other top matches as "Did you mean one of these instead?" buttons, so one tap asks the right question. Comparing against the best entry from another category, rather than simply the second-ranked entry, means two neighbouring entries of the *same* topic (for example the two revaluation entries) don't trigger a clarification on their own.
 3. Otherwise: **confident answer**.
 
 The result is a `RetrievalResult` dataclass holding `is_answered, is_ambiguous, answer, category, confidence_score, semantic_score, tfidf_score, matched_question_id, matched_question, top_3_matches, preprocessing_trace`, plus `fallback_reason`, `suggestions` and `latency_ms`.
@@ -131,6 +131,13 @@ The result is a `RetrievalResult` dataclass holding `is_answered, is_ambiguous, 
 - Scoring is two matrix-vector products: 240 × 384 dense, plus the sparse TF-IDF. **Mean latency is 9.4 ms per query (p95 10.9 ms)** including preprocessing, measured on CPU after warm-up. The first query of a session takes about 100 ms while PyTorch warms up.
 - `score()` returns the raw per-entry arrays and `decide()` applies α, τ and m. The Streamlit sliders and the evaluator sweeps therefore re-decide **without re-encoding**.
 - If the transformer can't be loaded (no internet on first run), a character n-gram LSA encoder takes over and the UI shows a warning. The app keeps working in a degraded mode instead of crashing.
+
+### Application interface (`app.py`, `src/student_ui.py`)
+
+The Streamlit app is split into two pages so each audience sees only what it needs.
+
+- **Helpdesk (students).** A chat with a friendly welcome, six topic cards and popular questions. Each answer shows the answer text, the **category** and the **match score** (the hybrid score), as the brief requires. When typos were fixed, a "Showing results for …" line shows the corrected question. The other top-3 matches appear as one-tap "Related questions", or "Did you mean one of these instead?" when the query is ambiguous. Rejected questions get the brief's fallback wording ("I am unable to answer this question. Please ask a question related to college services …") plus the helpdesk office's details, and any related college topics above the suggestion floor.
+- **Staff console (helpdesk staff and reviewers).** Knowledge base explorer and editor, the evaluation dashboard, the matching settings (τ, α, m, spelling correction) and a "How it works" tab. A switch adds a *matching details* panel under every chat answer with the top-3 semantic, TF-IDF and hybrid scores, the spelling fixes and the lemmas, so the decision can be inspected without cluttering the student view.
 
 ## 5. Evaluation methodology and results
 
@@ -201,7 +208,7 @@ The two distributions overlap only in the 0.35–0.36 band. Any threshold theref
 
 **Calibration rule: the most accurate threshold with zero false accepts.** In a helpdesk, a confident wrong answer (telling a student the hall-ticket procedure when they asked to book a flight) is worse than "I'm not sure, please rephrase". τ = 0.35 is 2.8 points more accurate on paper, but it answers one out-of-scope query. **τ = 0.40 is the highest-accuracy setting with no false accepts**, and it sits about 0.04 above the highest out-of-scope score. The evaluator applies this rule automatically (`recommend_threshold`).
 
-The brief's starting value of 0.48 rejects 7 valid queries (80.6% overall accuracy). Since the brief asks for a data-justified default, `config.py` ships 0.40, and the sidebar slider can still be set to 0.48 for comparison.
+The brief's starting value of 0.48 rejects 7 valid queries (80.6% overall accuracy). Since the brief asks for a data-justified default, `config.py` ships 0.40, and the threshold slider in Staff console → Matching settings can still be set to 0.48 for comparison.
 
 ### 5.5 Fusion weight α
 
@@ -229,7 +236,7 @@ Two effects show up here, and they are worth separating:
 | Correction on | **100%** (6/6) | 100% | 0.638 |
 | Correction off | 33.3% (2/6) | 33.3% | 0.317 |
 
-Spelling correction doubles the confidence on typo queries and is what makes them answerable. Without it, WordPiece splits `atendnce` into meaningless sub-tokens and TF-IDF finds no overlap at all. The Streamlit sidebar toggle shows this live.
+Spelling correction doubles the confidence on typo queries and is what makes them answerable. Without it, WordPiece splits `atendnce` into meaningless sub-tokens and TF-IDF finds no overlap at all. The spelling toggle in Staff console → Matching settings shows this live.
 
 ## 6. Error analysis and future improvements
 
@@ -238,7 +245,7 @@ Spelling correction doubles the confidence on typo queries and is what makes the
 | Query | Outcome | Diagnosis |
 | --- | --- | --- |
 | TQ-09 "If I skip too many lectures, will I be stopped from sitting the finals?" | rejected (0.351) | Correct entry ranked first. The idiomatic wording ("skip lectures", "sitting the finals") shares no tokens with the KB (TF-IDF 0.075), so the semantic score of 0.44 alone can't clear τ. |
-| TQ-13 "I quit the course before classes started. Do I get my money back?" | wrong entry (ACA-010 course drop, 0.494), flagged ambiguous | "quit the course" is semantically closer to *dropping a course* than to *cancelling admission*. The correct ADM-006 is in the top 3, and because the query was flagged ambiguous, the UI shows it. |
+| TQ-13 "I quit the course before classes started. Do I get my money back?" | wrong entry (ACA-010 course drop, 0.494), flagged ambiguous | "quit the course" is semantically closer to *dropping a course* than to *cancelling admission*. The correct ADM-006 is in the top 3, and because the query was flagged ambiguous, the chat offers it as a one-tap "did you mean" option. |
 | TQ-16 "Can I study a second discipline alongside my main branch?" | rejected (0.390) | Correct entry (minor/honours) ranked first, 0.01 below τ. |
 | TQ-28 "minimum percentage" | rejected (0.348) | A two-word query with four plausible intents (eligibility, placement cutoff, attendance, pass mark). Rejecting it with "closest topics" is arguably the right behaviour. |
 
@@ -260,7 +267,7 @@ Borderline but correct: TQ-15 (MS abroad, 0.445), TQ-26 "medical certificate" (a
 - **Small, synthetic benchmark.** With 36 queries, one query is 2.8 percentage points. The queries were written by the same process as the KB, so real students will be messier.
 - **Synthetic knowledge base.** The policies are realistic but fictional. A deployment would need official content and an owner for each entry, which the `last_updated` field supports.
 - **Thresholds are absolute cosine values**, so they depend on the model and on α. Changing either means re-running the sweep, which the evaluator automates.
-- **The spelling corrector works on single tokens.** It can't fix split or merged words ("hall ticket" vs "hallticket") or real-word errors ("form" vs "from"), and it misses transposition typos below the 84% ratio on short words (`camups → campus` scores 83.3).
+- **The spelling corrector works on single tokens.** It can't fix split or merged words ("hall ticket" vs "hallticket") or real-word errors ("form" vs "from"), and on 4-letter words it only accepts corrections at ≥ 84 similarity, so a swap such as `fess → fees` is left alone. (Longer swapped-letter typos such as `hostle` and `camups` are caught by the one-edit rule.)
 - **English only.** Hinglish or regional-language queries are not handled; a multilingual MiniLM would be needed.
 - **Single-turn and stateless.** There is no conversation memory and no personalisation (a student's branch, year or quota).
 - **Concurrent edits:** writes are atomic and locked within one process, but two separate app processes editing the same file can still race.

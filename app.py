@@ -4,15 +4,17 @@ Run with::
 
     streamlit run app.py
 
-Tabs:
-    1. Ask Vidhya        chat with answer cards, score breakdown, NLP trace
-    2. Knowledge base    browse, inspect, add, bulk-import and export Q&As
-    3. Evaluation        36-query benchmark with live re-runs
-    4. How it works      architecture, formulas and design decisions
+Two pages, picked from the top navigation:
 
-The sidebar changes the confidence threshold, the semantic/TF-IDF weight (α),
-the ambiguity margin and spelling correction for every query in the session,
-without rebuilding the index.
+* **Helpdesk** (default) is what students see: a chat with plain-language
+  answers, the category and match score, related questions, "did you mean"
+  suggestions and a polite fallback.
+* **Staff console** is for helpdesk staff and reviewers: knowledge base
+  management (browse, add, bulk import, export), matching settings
+  (threshold, semantic weight, ambiguity margin, spelling correction), the
+  36-query evaluation, and an explanation of how the matching works. Staff
+  can also switch on "matching details" to see the score breakdown and NLP
+  trace under every chat answer.
 """
 
 from __future__ import annotations
@@ -26,55 +28,44 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from src import config
+from src import student_ui as sui
 from src import ui_components as ui
 from src.evaluator import load_test_queries, run_evaluation, write_reports
 from src.kb_manager import KnowledgeBaseError, KnowledgeBaseManager
 from src.retriever import HybridRetriever
 
 st.set_page_config(
-    page_title="Ask Vidhya · College Helpdesk",
+    page_title="Vidhya · Campus Helpdesk",
     page_icon="🎓",
-    layout="wide",
-    initial_sidebar_state="expanded",
+    layout="centered",
+    initial_sidebar_state="collapsed",
 )
-st.html(ui.CSS)
 
 SERIES = ["#257de0", "#f47230", "#00b894"]  # validated categorical slots, fixed order
-PRIMARY = "#4F46E5"
+PRIMARY = "#1F3A8A"
 FEEDBACK_LOG = config.OUTPUTS_DIR / "feedback_log.jsonl"
 
-SAMPLE_PROMPTS: dict[str, str] = {
-    "What is the minimum attendance requirement?": "✅ Direct",
-    "Which firms come to hire final-year students?": "🔁 Paraphrase",
-    "Where can I lift weights or swim inside the university?": "🔁 Paraphrase",
-    "scholrship renewl cgpa critria": "⌨️ Typos",
-    "libary timngs on sundy": "⌨️ Typos",
-    "fee refund": "❓ Vague",
-    "Can you book a flight ticket for me?": "🚫 Off-topic",
-    "What is the weather in Tokyo?": "🚫 Off-topic",
-}
-CATEGORY_EXAMPLES: dict[str, str] = {
-    "Admissions": "Is lateral entry available for diploma holders?",
-    "Academics": "How is CGPA calculated?",
-    "Placements": "What are the dream and super-dream company rules?",
-    "Scholarships": "What CGPA is required to renew my scholarship?",
-    "Examinations": "How do I download my hall ticket?",
-    "Campus Facilities": "What are the mess and cafeteria timings?",
-}
+POPULAR_QUESTIONS = [
+    "What is the minimum attendance requirement?",
+    "Which companies come for placements?",
+    "How do I download my hall ticket?",
+    "Is hostel guaranteed for first-year students?",
+]
 DEFAULTS = {
     "threshold": float(config.CONFIDENCE_THRESHOLD),
     "alpha": float(config.HYBRID_ALPHA),
     "margin": float(config.AMBIGUITY_MARGIN),
     "spelling": True,
+    "dev_view": False,
 }
 
 
 # ---------------------------------------------------------------------- #
 # Shared resources and state
 # ---------------------------------------------------------------------- #
-@st.cache_resource(show_spinner="Warming up the language model and building the search index…")
+@st.cache_resource(show_spinner="Getting Vidhya ready…")
 def get_retriever() -> HybridRetriever:
-    """One retriever per server process; per-query settings come from the sidebar."""
+    """One retriever per server process; per-query settings come from session state."""
     return HybridRetriever(KnowledgeBaseManager())
 
 
@@ -82,25 +73,35 @@ def init_state() -> None:
     st.session_state.setdefault("messages", [])
     st.session_state.setdefault("pending_query", None)
     st.session_state.setdefault("evaluation", None)
-    for key, value in DEFAULTS.items():
-        st.session_state.setdefault(key, value)
+    st.session_state.setdefault("topic", None)
+    st.session_state.setdefault("cfg", dict(DEFAULTS))
+
+
+def current_settings() -> dict[str, Any]:
+    cfg = st.session_state.cfg
+    return {"threshold": cfg["threshold"], "alpha": cfg["alpha"],
+            "ambiguity_margin": cfg["margin"], "spell_correction": cfg["spelling"]}
 
 
 def ask(question: str) -> None:
-    """Queue a question (used by chips, tiles and suggestion buttons)."""
+    """Queue a question (used by topic chips, follow-ups and suggestions)."""
     st.session_state.pending_query = question
 
 
-def _on_sample_pick() -> None:
-    choice = st.session_state.get("sample_pick")
+def _on_pill(key: str) -> None:
+    choice = st.session_state.get(key)
     if choice:
         ask(choice)
-    st.session_state.sample_pick = None
+    st.session_state[key] = None
 
 
-def _reset_settings() -> None:
-    for key, value in DEFAULTS.items():
-        st.session_state[key] = value
+def _pick_topic(category: str) -> None:
+    st.session_state.topic = None if st.session_state.topic == category else category
+
+
+def _new_chat() -> None:
+    st.session_state.messages = []
+    st.session_state.topic = None
 
 
 def _log_feedback(index: int) -> None:
@@ -123,135 +124,152 @@ def _log_feedback(index: int) -> None:
             handle.write(json.dumps(record) + "\n")
     except OSError:
         pass
-    st.toast("Thanks! Feedback saved for the next knowledge base review.", icon="🙏")
+    st.toast("Thanks for the feedback!", icon="🙏")
 
 
 # ---------------------------------------------------------------------- #
-# Sidebar
+# Student page
 # ---------------------------------------------------------------------- #
-def render_sidebar(retriever: HybridRetriever) -> dict[str, Any]:
-    with st.sidebar:
-        st.html('<div class="side-brand"><div class="logo">V</div><div><b>Ask Vidhya</b>'
-                '<span>Intelligent College Helpdesk</span></div></div>')
-        st.markdown("##### ⚙️ Retrieval controls")
-        threshold = st.slider(
-            "Confidence threshold", 0.20, 0.85, step=0.01, key="threshold",
-            help="If the best hybrid score is below this, the assistant declines instead of guessing. "
-                 "0.40 was calibrated on the benchmark (best accuracy with zero off-topic answers).",
-        )
-        alpha = st.slider(
-            "Semantic weight α", 0.0, 1.0, step=0.05, key="alpha",
-            help="Hybrid = α × semantic + (1 − α) × TF-IDF. α = 1 uses only embeddings, α = 0 only keywords.",
-        )
-        margin = st.slider(
-            "Ambiguity margin", 0.0, 0.20, step=0.01, key="margin",
-            help="Flag a question as ambiguous when a different category scores within this margin of the best match.",
-        )
-        spelling = st.toggle("Spelling correction", key="spelling",
-                             help="Switch off to see how typo-heavy questions degrade.")
-        st.html(f'<div class="formula">hybrid = {alpha:.2f}·semantic + {1 - alpha:.2f}·tfidf<br>'
-                f'answer if hybrid ≥ {threshold:.2f}</div>')
-        st.button("Reset to calibrated defaults", on_click=_reset_settings,
-                  icon=":material/restart_alt:", width="stretch")
-
-        st.divider()
-        st.markdown("##### 🖥️ System status")
-        if retriever.uses_transformer:
-            st.success("Language model loaded: all-MiniLM-L6-v2", icon=":material/check_circle:")
-        else:
-            st.warning("MiniLM unavailable, so a lexical fallback encoder is active. Connect to the "
-                       "internet once, or set VIDHYA_EMBEDDING_MODEL.", icon=":material/warning:")
-        c1, c2 = st.columns(2)
-        c1.metric("Q&As", len(retriever.entries))
-        c2.metric("Phrasings", len(retriever._phrasing_owner))
-        st.caption(f"Index built in {retriever.index_build_seconds:.2f} s · embeddings cached on disk")
-        if st.button("Clear conversation", icon=":material/delete_sweep:", width="stretch"):
-            st.session_state.messages = []
-            st.rerun()
-    return {"threshold": threshold, "alpha": alpha, "ambiguity_margin": margin, "spell_correction": spelling}
-
-
-# ---------------------------------------------------------------------- #
-# Tab 1: chat
-# ---------------------------------------------------------------------- #
-def render_result(result: dict[str, Any], index: int) -> None:
+def _follow_ups(result: dict[str, Any]) -> tuple[str, list[str]]:
+    """Label and questions offered under an answer (top-3 matches minus the one shown)."""
     if result["is_answered"]:
-        st.html(ui.answer_card_html(result))
-        if result["is_ambiguous"]:
-            st.caption("This could match more than one topic. Did you mean:")
-            alternatives = [m for m in result["top_3_matches"] if m["id"] != result["matched_question_id"]]
-            cols = st.columns(3)
-            for col, match in zip(cols, alternatives):
-                col.button(f"{ui.meta(match['category'])['icon']} {match['question']}",
-                           key=f"amb_{index}_{match['id']}", on_click=ask, args=(match["question"],),
-                           width="stretch")
-    else:
-        st.html(ui.fallback_card_html(result))
-        if result["suggestions"]:
-            cols = st.columns(3)
-            for col, match in zip(cols, result["suggestions"]):
-                col.button(f"{ui.meta(match['category'])['icon']} {match['question']}",
-                           key=f"sug_{index}_{match['id']}", on_click=ask, args=(match["question"],),
-                           width="stretch")
+        others = [m for m in result["top_3_matches"]
+                  if m["id"] != result["matched_question_id"] and m["hybrid_score"] >= config.SUGGESTION_FLOOR]
+        label = "Did you mean one of these instead?" if result["is_ambiguous"] else "Related questions"
+        return label, [m["question"] for m in others]
+    return "Related college topics", [m["question"] for m in result["suggestions"]]
 
-    left, right = st.columns(2)
-    with left.expander("Top 3 matches", icon=":material/leaderboard:"):
-        st.html(ui.top_matches_html(result["top_3_matches"]))
-    with right.expander("How I read your question", icon=":material/account_tree:"):
-        st.html(ui.trace_html(result["preprocessing_trace"]))
-    st.feedback("thumbs", key=f"fb_{index}", on_change=_log_feedback, args=(index,))
+
+def render_bot_message(result: dict[str, Any], index: int) -> None:
+    if result["is_answered"]:
+        st.html(sui.answer_bubble_html(result))
+    else:
+        st.html(sui.fallback_bubble_html(result))
+    label, questions = _follow_ups(result)
+    if questions:
+        key = f"follow_{index}"
+        st.pills(label, questions, key=key, on_change=_on_pill, args=(key,))
+    if st.session_state.cfg["dev_view"]:
+        with st.container(key=f"dev_{index}"):
+            with st.expander("Matching details (staff view)", icon=":material/query_stats:"):
+                st.html(sui.dev_details_html(result))
+    if result["is_answered"]:
+        with st.container(key=f"fbk_{index}"):
+            st.feedback("thumbs", key=f"fb_{index}", on_change=_log_feedback, args=(index,))
 
 
 def render_welcome(retriever: HybridRetriever) -> None:
-    st.html('<div class="section-title">What can I help you with?</div>'
-            '<div class="muted">Pick a topic to try an example, or just type your question below.</div>')
-    counts = retriever.kb.category_counts()
+    st.html(sui.welcome_html())
+    st.html(sui.label_html("Browse by topic"))
     categories = list(config.CATEGORIES)
     for row in range(0, len(categories), 3):
-        cols = st.columns(3)
-        for col, category in zip(cols, categories[row:row + 3]):
-            with col:
-                st.html(ui.tile_html(category, counts.get(category, 0)))
-                st.button(f"{CATEGORY_EXAMPLES[category]}", key=f"tile_{category}",
-                          on_click=ask, args=(CATEGORY_EXAMPLES[category],), width="stretch",
-                          icon=":material/arrow_forward:")
+        for col, category in zip(st.columns(3), categories[row:row + 3]):
+            selected = st.session_state.topic == category
+            col.button(
+                f"{ui.meta(category)['icon']}  {category}",
+                help=sui.TOPIC_BLURBS[category],
+                key=f"topic_{'on_' if selected else ''}{category.replace(' ', '_')}",
+                on_click=_pick_topic, args=(category,), width="stretch",
+            )
+    topic = st.session_state.topic
+    if topic:
+        questions = [e["question"] for e in retriever.entries if e["category"] == topic][:6]
+        st.html(sui.label_html(f"Common {topic.lower()} questions"))
+    else:
+        questions = POPULAR_QUESTIONS
+        st.html(sui.label_html("Popular right now"))
+    st.pills("Questions", questions, key="sugg_pick", on_change=_on_pill, args=("sugg_pick",),
+             label_visibility="collapsed")
 
 
-def render_chat_tab(retriever: HybridRetriever, settings: dict[str, Any]) -> None:
-    st.pills(
-        "Try a demo question: normal, reworded, misspelled, vague or off-topic",
-        options=list(SAMPLE_PROMPTS),
-        format_func=lambda q: f"{SAMPLE_PROMPTS[q]} · {q if len(q) < 34 else q[:32] + '…'}",
-        key="sample_pick",
-        on_change=_on_sample_pick,
-    )
+def student_page() -> None:
+    st.set_page_config(layout="centered")
+    init_state()
+    retriever = get_retriever()
+    retriever.refresh_if_needed()  # pick up edits made to the JSON file on disk
+    st.html(sui.STUDENT_CSS)
+    st.html(sui.brand_html())
 
-    history = st.container()
-    typed = st.chat_input("Ask about admissions, exams, placements, hostels…")
+    typed = st.chat_input("Ask about fees, exams, hostel, placements…")
     query = typed or st.session_state.pending_query
     st.session_state.pending_query = None
     if query:
         try:
-            result = retriever.retrieve(query, **settings).to_dict()
+            result = retriever.retrieve(query, **current_settings()).to_dict()
             st.session_state.messages.append({"role": "user", "content": query})
             st.session_state.messages.append({"role": "assistant", "result": result})
         except ValueError as exc:
-            st.error(str(exc))
+            st.toast(str(exc), icon="✏️")
 
-    with history:
-        if not st.session_state.messages:
-            render_welcome(retriever)
-        for index, message in enumerate(st.session_state.messages):
-            if message["role"] == "user":
-                with st.chat_message("user", avatar="🧑‍🎓"):
-                    st.markdown(message["content"])
-            else:
-                with st.chat_message("assistant", avatar="🎓"):
-                    render_result(message["result"], index)
+    if not st.session_state.messages:
+        render_welcome(retriever)
+    for index, message in enumerate(st.session_state.messages):
+        if message["role"] == "user":
+            st.html(sui.user_bubble_html(message["content"]))
+        else:
+            render_bot_message(message["result"], index)
+
+    if st.session_state.messages:
+        st.button("New chat", icon=":material/add_comment:", on_click=_new_chat, type="tertiary")
+    st.html(sui.footer_html(len(retriever.entries)))
 
 
 # ---------------------------------------------------------------------- #
-# Tab 2: knowledge base
+# Staff console: matching settings
+# ---------------------------------------------------------------------- #
+def _sync(name: str) -> None:
+    st.session_state.cfg[name] = st.session_state[f"w_{name}"]
+
+
+def _reset_settings() -> None:
+    dev = st.session_state.cfg["dev_view"]
+    st.session_state.cfg = dict(DEFAULTS, dev_view=dev)
+    for name in ("threshold", "alpha", "margin", "spelling"):
+        st.session_state[f"w_{name}"] = DEFAULTS[name]
+
+
+def render_settings_tab(retriever: HybridRetriever) -> None:
+    cfg = st.session_state.cfg
+    for name in DEFAULTS:  # widgets on a hidden page lose their state; re-seed from cfg
+        st.session_state.setdefault(f"w_{name}", cfg[name])
+
+    st.markdown("These settings apply to every question asked in this browser session, "
+                "including on the student page. Nothing is rebuilt; the change is instant.")
+    left, right = st.columns(2)
+    with left:
+        st.slider("Confidence threshold", 0.20, 0.85, step=0.01, key="w_threshold",
+                  on_change=_sync, args=("threshold",),
+                  help="Below this hybrid score Vidhya declines instead of guessing. 0.40 was calibrated on "
+                       "the benchmark: best accuracy with zero off-topic questions answered.")
+        st.slider("Semantic weight α", 0.0, 1.0, step=0.05, key="w_alpha", on_change=_sync, args=("alpha",),
+                  help="Hybrid = α × semantic + (1 − α) × TF-IDF. α = 1 uses only embeddings, α = 0 only keywords.")
+        st.slider("Ambiguity margin", 0.0, 0.20, step=0.01, key="w_margin", on_change=_sync, args=("margin",),
+                  help="Offer 'did you mean' when another category scores within this margin of the best match.")
+    with right:
+        st.toggle("Spelling correction", key="w_spelling", on_change=_sync, args=("spelling",),
+                  help="Switch off to see how typo-heavy questions degrade.")
+        st.toggle("Show matching details in the student chat", key="w_dev_view", on_change=_sync,
+                  args=("dev_view",),
+                  help="Adds a 'Matching details' panel under every answer: top 3 scores, spelling fixes, lemmas.")
+        st.html(f'<div class="formula">hybrid = {cfg["alpha"]:.2f}·semantic + {1 - cfg["alpha"]:.2f}·tfidf<br>'
+                f'answer if hybrid ≥ {cfg["threshold"]:.2f}</div>')
+        st.button("Reset to calibrated defaults", on_click=_reset_settings, icon=":material/restart_alt:")
+
+    st.divider()
+    st.markdown("##### System status")
+    if retriever.uses_transformer:
+        st.success("Language model loaded: all-MiniLM-L6-v2", icon=":material/check_circle:")
+    else:
+        st.warning("MiniLM unavailable, so a lexical fallback encoder is active. Connect to the internet once, "
+                   "or set VIDHYA_EMBEDDING_MODEL.", icon=":material/warning:")
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Q&A pairs", len(retriever.entries))
+    c2.metric("Indexed phrasings", len(retriever._phrasing_owner))
+    c3.metric("Index build", f"{retriever.index_build_seconds:.2f} s")
+
+
+# ---------------------------------------------------------------------- #
+# Staff console: knowledge base
 # ---------------------------------------------------------------------- #
 def kb_dataframe(entries: list[dict[str, Any]]) -> pd.DataFrame:
     return pd.DataFrame(
@@ -388,7 +406,7 @@ def render_kb_tab(retriever: HybridRetriever) -> None:
 
 
 # ---------------------------------------------------------------------- #
-# Tab 3: evaluation
+# Staff console: evaluation
 # ---------------------------------------------------------------------- #
 def _style(fig: go.Figure, title: str, height: int = 340) -> go.Figure:
     fig.update_layout(
@@ -471,7 +489,7 @@ def _load_saved_summary() -> dict[str, Any] | None:
 def render_evaluation_tab(retriever: HybridRetriever, settings: dict[str, Any]) -> None:
     st.html('<div class="section-title">Evaluation & analytics</div>'
             '<div class="muted">36 labelled questions: 8 direct, 10 reworded, 6 misspelled, 4 vague '
-            'and 8 off-topic. Re-run it with the sidebar settings to see how each choice changes the results.</div>')
+            'and 8 off-topic. Re-run it with the current matching settings to see how each choice changes the results.</div>')
     c1, c2, c3 = st.columns([2, 2, 3])
     run = c1.button("Run live evaluation", type="primary", icon=":material/play_arrow:", width="stretch")
     save = c2.toggle("Save reports to outputs/", value=False)
@@ -567,7 +585,7 @@ def render_evaluation_tab(retriever: HybridRetriever, settings: dict[str, Any]) 
 
 
 # ---------------------------------------------------------------------- #
-# Tab 4: how it works
+# Staff console: how it works
 # ---------------------------------------------------------------------- #
 ARCHITECTURE_DOT = """
 digraph G {
@@ -625,26 +643,37 @@ def render_how_tab() -> None:
                 "the first model download, and needs no API keys.")
 
 
+
 # ---------------------------------------------------------------------- #
-def main() -> None:
+# Staff console page and navigation
+# ---------------------------------------------------------------------- #
+def staff_page() -> None:
+    st.set_page_config(layout="wide")
     init_state()
     retriever = get_retriever()
-    retriever.refresh_if_needed()  # pick up edits made to the JSON file on disk
-    settings = render_sidebar(retriever)
-
-    st.html(ui.hero_html(len(retriever.entries), len(config.CATEGORIES),
-                         len(retriever._phrasing_owner), retriever.uses_transformer))
-    chat_tab, kb_tab, eval_tab, how_tab = st.tabs(
-        ["💬 Ask Vidhya", "📚 Knowledge base", "📊 Evaluation", "🧠 How it works"]
+    retriever.refresh_if_needed()
+    st.html(ui.CSS)
+    st.html('<div class="staff-head"><h1>Staff console</h1><p>For helpdesk staff and reviewers: '
+            'manage the knowledge base, tune the matching and check accuracy. Students never see this page.</p></div>')
+    kb_tab, eval_tab, settings_tab, how_tab = st.tabs(
+        ["📚 Knowledge base", "📊 Evaluation", "⚙️ Matching settings", "🧠 How it works"]
     )
-    with chat_tab:
-        render_chat_tab(retriever, settings)
     with kb_tab:
         render_kb_tab(retriever)
     with eval_tab:
-        render_evaluation_tab(retriever, settings)
+        render_evaluation_tab(retriever, current_settings())
+    with settings_tab:
+        render_settings_tab(retriever)
     with how_tab:
         render_how_tab()
+
+
+def main() -> None:
+    pages = [
+        st.Page(student_page, title="Helpdesk", icon=":material/forum:", default=True),
+        st.Page(staff_page, title="Staff console", icon=":material/admin_panel_settings:", url_path="staff"),
+    ]
+    st.navigation(pages, position="top").run()
 
 
 main()

@@ -199,6 +199,10 @@ class TestPreprocessing:
         assert fixed == {"minimun": "minimum", "atendnce": "attendance", "requird": "required", "exms": "exams"}
         assert all(c["score"] >= config.SPELL_SIMILARITY_THRESHOLD for c in trace.spell_corrections_applied)
 
+    def test_swapped_letters_are_corrected(self, preprocessor: TextPreprocessor) -> None:
+        trace = preprocessor.process("wat is the hostle fee")
+        assert trace.corrected_text == "wat is the hostel fee"
+
     def test_valid_and_short_words_are_left_alone(self, preprocessor: TextPreprocessor) -> None:
         trace = preprocessor.process("What is the weather in Tokyo for a cat?")
         assert trace.spell_corrections_applied == []

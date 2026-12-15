@@ -9,20 +9,20 @@ toolbarMode = "minimal"
 
 [theme]
 base = "light"
-primaryColor = "#4F46E5"
-backgroundColor = "#F6F7FB"
-secondaryBackgroundColor = "#EEF0F8"
-textColor = "#1E2235"
-linkColor = "#4F46E5"
-borderColor = "#E3E6F0"
+primaryColor = "#1F3A8A"
+backgroundColor = "#FBF8F3"
+secondaryBackgroundColor = "#F3EDE3"
+textColor = "#1D2433"
+linkColor = "#1F3A8A"
+borderColor = "#E6DCCD"
 showWidgetBorder = true
 baseRadius = "0.75rem"
 buttonRadius = "0.75rem"
 font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
-headingFont = "Plus Jakarta Sans:https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap, sans-serif"
+headingFont = "Fraunces:https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap, serif"
 chartCategoricalColors = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"]
 
 [theme.sidebar]
-backgroundColor = "#FFFFFF"
+backgroundColor = "#FBF8F3"
 secondaryBackgroundColor = "#F3F4FA"
-borderColor = "#E3E6F0"
+borderColor = "#E6DCCD"

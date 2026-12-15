@@ -1,98 +1,89 @@
-# Demo Script (3.5 minutes)
+# Demo Script (about 3 minutes)
 
-A timed walkthrough for the 3–5 minute screen recording. A captioned recording of this flow is in [`demo/ask_vidhya_demo.mp4`](demo/ask_vidhya_demo.mp4); use it as-is, or as a guide for recording your own with voice-over.
+A timed walkthrough for a screen recording with voice-over. A captioned recording of the same flow is in [`demo/ask_vidhya_demo.mp4`](demo/ask_vidhya_demo.mp4); use it as-is, or as a guide.
 
 **Before recording:**
 - Run `streamlit run app.py` once so the model is downloaded and the embedding cache is built.
 - Reset the knowledge base: `git checkout data/knowledge_base.json`.
-- Open the app at 100% zoom with the sidebar expanded and the sliders at their defaults (threshold 0.40, α 0.75, margin 0.05, spelling on).
-- Have a terminal ready in the project folder.
-
-Every query below is a sample chip in the app, so nothing needs typing except where noted.
+- Open the app at 100% zoom on the **Helpdesk** page. Matching settings should be at their defaults (threshold 0.40, α 0.75, margin 0.05, spelling on).
 
 ---
 
-### 0:00 – 0:20 | Introduction
+### 0:00 – 0:15 | Introduction
 
-> "This is the VIDHYA college helpdesk. It answers student questions from a curated knowledge base of 60 Q&As across six categories. It uses a hybrid retriever, MiniLM sentence embeddings plus TF-IDF, with a confidence gate so it never guesses. Everything runs locally with open-source libraries, with no paid APIs."
+> "This is Vidhya, a campus helpdesk students can simply talk to. It answers from a curated knowledge base of 60 Q&As across six categories, understands rewording and typos, and declines questions it can't answer reliably. Everything runs locally with open-source models and no paid APIs."
 
-Show the hero banner, the four tabs, the topic tiles, and the sidebar's *System status* panel (model name, 60 Q&As, 240 indexed phrasings).
+Show the welcome screen: the greeting, the six topic cards and the popular questions. Click **Placements** to show its common questions.
 
-### 0:20 – 0:45 | Direct question
+### 0:15 – 0:40 | The brief's own example
 
-Click the **Direct · What is the minimum attendance…** chip
+Type `What companies usually recruit students from this college?`
 
-> "A standard question. The answer card shows the category badge and a confidence of about 0.85, split into hybrid, semantic and TF-IDF scores, plus the latency, around 10 milliseconds."
+> "The handbook entry is worded 'Which companies visit the campus for placements?', but it still matches. Under the answer are the two things the brief asks for: the category, Placements, and the match score. Related questions sit underneath."
 
-Open **Top 3 matches** briefly: "These are the runners-up with their similarity bars."
+Tap one of the related questions to show it's asked in one tap.
 
-### 0:45 – 1:15 | Paraphrase
+### 0:40 – 1:00 | Typos and paraphrases
 
-Click the **Paraphrase · Where can I lift weights or swim…** chip
+Type `wat is minimun atendnce requird for exms?`
 
-> "None of these words appear in the knowledge base question about sports and gym facilities. TF-IDF is low, around 0.14, but the semantic score of about 0.66 finds the right answer. This is why we need embeddings and not just keywords."
+> "Four typos. Vidhya fixes them quietly and shows 'Showing results for…' like a search engine."
 
-### 1:15 – 1:50 | Typos and the NLP trace
+Type `Where can I lift weights or swim inside the university?`
 
-Click the **Typos · scholrship renewl cgpa critria** chip and expand **How I read your question**.
+> "Almost no words in common with the handbook. Keyword matching would miss this; the sentence embeddings match the meaning to the sports complex entry."
 
-> "Here the query is full of typos. The preprocessor corrects each word against a vocabulary built from the knowledge base: scholrship to scholarship, renewl to renewal, critria to criteria, with similarity scores. Then it removes stopwords and lemmatises. Confidence is about 0.79."
+### 1:00 – 1:15 | Off-topic
 
-Switch **Spelling correction** off in the sidebar and click the same chip again.
+Type `Can you book a flight ticket for me?`
 
-> "With correction off, the score drops sharply. In the benchmark, typo accuracy falls from 100% to 33%."
+> "The best match scores 0.36, below the 0.40 threshold, so instead of guessing it declines politely and points the student to the helpdesk office."
 
-Switch spelling correction back on.
+### 1:15 – 1:45 | Staff console: settings and matching details
 
-### 1:50 – 2:20 | Out of scope and ambiguity
+Click **Staff console** in the top bar, then **Matching settings**.
 
-Click the **Off-topic · What is the weather in Tokyo?** chip
+> "Students never see this page. Staff can change the threshold, the semantic weight, the ambiguity margin and spelling correction live."
 
-> "Out of scope. The best score is about 0.11, well below the 0.40 threshold, so it gives a clear fallback instead of a wrong answer."
+Switch on **Show matching details in the student chat**, go back to **Helpdesk**, type `wat is the hostle fee`, and open **Matching details** under the answer.
 
-Click the **Off-topic · Can you book a flight ticket…** chip
+> "This shows why Vidhya answered: the top three matches with their semantic, TF-IDF and hybrid scores, the spelling fix 'hostle' to 'hostel', and the lemmas."
 
-> "This is the hardest negative. 'Ticket' pulls it towards hall tickets at 0.36, but that's still below the threshold. It's rejected, and it shows the closest topics."
+Switch matching details off again.
 
-Type `I quit the course before classes started. Do I get my money back?` and then click the *did you mean* button for the admission refund policy. For a shorter alternative, click the **Vague · fee refund** chip:
+### 1:45 – 2:15 | Extending the knowledge base live
 
-> "A two-word query. It picks the admission refund policy with about 0.69 confidence, and the Top 3 panel shows the other refund-related entries, revaluation fees and need-based aid, in case the student meant those."
-
-### 2:20 – 2:50 | Extending the knowledge base live
-
-Open the **Knowledge base** tab. Click the *Placements* filter chip, tick the first row to show the full entry, then click *All*. Fill in the **Add a new Q&A pair** form:
+**Staff console → Knowledge base.** Click the *Placements* filter, tick the first row to show the full entry, then click *All*. Fill in **Add a new Q&A pair**:
 
 - Category: *Campus Facilities*
 - Question: `Is there a robotics club on campus?`
 - Answer: `Yes. The Robotics Club meets every Friday at 5 PM in the Innovation Lab; join through the student activities portal.`
-- Alternate phrasing: `How can I join a robotics team?`
+- Other ways to ask: `How can I join a robotics team?`
 
 Click **Validate, save and re-index**.
 
-> "It validated the entry, generated the ID CMP-011, saved it to the JSON file and rebuilt the index, with no restart and no code change."
+> "It validated the entry, generated the ID CMP-011, saved it and rebuilt the index, with no restart and no code change."
 
-Go back to the chat, type `how do I join the robotics team`, and show that it's answered.
+Go back to **Helpdesk** and type `how do I join the robotics team?`.
 
-### 2:50 – 3:25 | Evaluation dashboard
+### 2:15 – 2:50 | Evaluation
 
-Open the **Evaluation** tab and click **Run live evaluation**.
+**Staff console → Evaluation**, click **Run live evaluation**.
 
-> "The 36-query benchmark covers direct, paraphrase, typo, ambiguous and out-of-scope questions. Overall accuracy is about 89%, top-1 retrieval is 96%, Recall@3 is 100%, and every out-of-scope query is rejected."
+> "The 36-question test set covers direct, reworded, misspelled, vague and off-topic questions. Overall accuracy is about 89%, the right answer is ranked first 96% of the time and is in the top 3 every time, and all eight off-topic questions are rejected."
 
-Point at the **threshold sensitivity** chart:
-
-> "This sweep justifies the threshold. 0.40 is the most accurate setting that still rejects every out-of-scope question. Going down to 0.35 starts answering the flight-ticket query."
-
-Scroll to the **error analysis** table: "All four errors are in-scope paraphrases. Three were rejected just below the threshold, and one was ranked second. The fix is to add those phrasings to the knowledge base."
+Point at **Threshold sensitivity**: "0.40 is the most accurate setting that never answers an off-topic question." Scroll to **Error analysis**: "Every wrong answer is listed with a diagnosis. Most are informal paraphrases just under the threshold; the fix is to add those phrasings to the knowledge base."
 
 (The numbers include the robotics entry added a minute ago. They match the README only if the run happens before adding it, or after resetting the KB.)
 
-### 3:25 – 3:30 | Close
+### 2:50 – 3:00 | Close
 
-> "It has 42 passing tests, and a full technical report and error analysis are in the docs folder. Thank you."
+Open **How it works**.
+
+> "The architecture, formulas and decision rules are here, with 43 passing tests and a full technical report in the repository. Thank you."
 
 ---
 
 **Backup lines if something goes wrong:**
 - If the model is still loading: "The first start downloads and caches the embeddings; after that, startup takes a couple of seconds."
-- If a query surprises you: open the trace and the top 3 and explain the scores. The fact that every decision can be explained *is* the point of the design.
+- If a query surprises you: switch on matching details and explain the scores. Every decision can be explained, and that is the point of the design.
