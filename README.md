@@ -6,6 +6,20 @@ A college helpdesk that answers student questions about admissions, academics, p
 
 Everything runs locally with free, open-source libraries. There are no paid APIs and no API keys.
 
+## Demo
+
+▶️ **[Watch the 3.5-minute demo video](docs/demo/ask_vidhya_demo.mp4)** (on-screen captions; covers every feature below)
+
+| Ask a question | Typos fixed, with the full NLP trace |
+| --- | --- |
+| ![Home](docs/images/01_home.png) | ![Typo answer](docs/images/02_typo_answer.png) |
+| **Off-topic questions are declined, with suggestions** | **Close calls get "did you mean" buttons** |
+| ![Out of scope](docs/images/04_out_of_scope.png) | ![Ambiguous](docs/images/05_ambiguous.png) |
+| **Knowledge base explorer and live editor** | **Evaluation dashboard** |
+| ![KB explorer](docs/images/06_kb_explorer.png) | ![Evaluation](docs/images/08_evaluation.png) |
+
+More screenshots (paraphrase, adding a Q&A, the "How it works" tab, the sidebar controls) are in [`docs/images/`](docs/images/).
+
 ## Results at a glance
 
 Measured with `python -m src.evaluator` on the 36-query benchmark (default settings: threshold 0.40, α = 0.75, spelling correction on). Full details are in [`outputs/error_analysis.md`](outputs/error_analysis.md) and [`docs/TECHNICAL_REPORT.md`](docs/TECHNICAL_REPORT.md).
@@ -37,7 +51,12 @@ Not one out-of-scope query got an answer. All four errors are in-scope questions
 - **NLP pipeline:** Unicode/case normalisation that keeps domain tokens (`75%`, `a+`, `wi-fi`, `24/7`, `b.tech`), stopword removal that keeps question words and negations, rapidfuzz typo correction against a vocabulary built from the knowledge base, and WordNet lemmatisation. A full trace of each step is returned.
 - **Hybrid retrieval:** `score = α · semantic + (1 − α) · tfidf`. The semantic score is the best cosine similarity over the question *and* each of its alternate phrasings. TF-IDF uses unigrams and bigrams.
 - **Confidence and fallback:** below the threshold the assistant says it doesn't know (and suggests close topics if there are any). When the best answer from another category scores within the ambiguity margin, the query is flagged as ambiguous and the top 3 are shown for clarification.
-- **Streamlit app:** chat with answer cards (category, confidence, score breakdown, top-3 panel, preprocessing trace), a KB explorer and editor, and a live evaluation dashboard. Sidebar sliders change the threshold, α, ambiguity margin and spelling correction live.
+- **Streamlit app ("Ask Vidhya"):** a custom-themed UI with four tabs.
+  - *Ask Vidhya:* topic tiles and one-click demo chips. Each answer card shows the category, a confidence label and the hybrid / semantic / TF-IDF scores. Close calls get "did you mean" buttons and off-topic questions get suggestions, both clickable. A visual NLP trace shows struck-through typos and dropped stopwords. Thumbs up/down feedback is logged for active learning.
+  - *Knowledge base:* category filters, search, a row-detail view, a validated add form, bulk JSON/CSV upload with a template, and export.
+  - *Evaluation:* KPI cards, accuracy by type, threshold and α sweeps, a spelling ablation, and the error analysis.
+  - *How it works:* the architecture diagram, formulas and decision rules.
+  - Sidebar sliders change the threshold, α, ambiguity margin and spelling correction live, with a one-click reset to the calibrated defaults.
 - **Evaluation:** overall accuracy, top-1, Recall@3, MRR, out-of-scope precision/recall/F1, accuracy per query type, a threshold sweep from 0.35 to 0.65, an α sweep, a spelling-correction ablation, and an automatic error analysis.
 - **Tests:** 42 pytest tests covering preprocessing, KB validation and persistence, import/export, retrieval ranking, threshold/ambiguity logic, hot reload, the out-of-scope fallback and the metric maths.
 
@@ -83,11 +102,15 @@ vidhya-college-helpdesk/
 │   ├── kb_manager.py           # load/validate/search/add/import/export (+ CLI)
 │   ├── preprocessor.py         # TextPreprocessor and PreprocessingTrace
 │   ├── retriever.py            # HybridRetriever and RetrievalResult
-│   └── evaluator.py            # benchmark, sweeps, error analysis (+ CLI)
+│   ├── evaluator.py            # benchmark, sweeps, error analysis (+ CLI)
+│   └── ui_components.py        # CSS theme layer and HTML answer cards for the app
 ├── tests/test_pipeline.py      # pytest suite
 ├── docs/
 │   ├── TECHNICAL_REPORT.md
-│   └── DEMO_SCRIPT.md
+│   ├── DEMO_SCRIPT.md
+│   ├── images/                 # screenshots
+│   └── demo/ask_vidhya_demo.mp4
+├── .streamlit/config.toml      # theme (colours, fonts)
 ├── outputs/                    # evaluation_summary.json, error_analysis.md
 ├── app.py                      # Streamlit app
 └── requirements.txt
@@ -128,7 +151,7 @@ Evaluator options: `--threshold 0.45`, `--alpha 1.0`, `--no-spell`, `--no-write`
 
 All four routes validate the entry first. Saves are all-or-nothing and atomic, and IDs such as `ACA-011` are generated automatically.
 
-1. **Streamlit:** Knowledge base tab → *Add a new Q&A pair*, or *Bulk upload* a JSON/CSV file.
+1. **Streamlit:** Knowledge base tab → *Add a new Q&A pair* (Validate, save and re-index), or *Bulk upload* a JSON/CSV file.
 2. **CLI:**
    ```bash
    python -m src.kb_manager add --category Academics \

@@ -28,3 +28,4 @@ Thumbs.db
 # Secrets (none are needed, keep it that way)
 .env
 .streamlit/secrets.toml
+outputs/feedback_log.jsonl
